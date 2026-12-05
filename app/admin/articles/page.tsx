@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 
 import { createClient } from "../../../lib/supabase/server";
+import BulkArticleControls, { ArticleCheckbox, SelectAllArticles } from "../../../components/admin/BulkArticleControls";
 import DeleteButton from "../../../components/admin/DeleteButton";
 import { getCategories } from "../../../lib/categories";
 
@@ -592,6 +593,11 @@ export default async function ArticlesPage({
 
           {!!articles?.length && (
 
+            <BulkArticleControls
+              key={JSON.stringify([search, category, status, currentPage])}
+              rows={articles.map(({ id, title, status, category }) => ({ id, title, status, category }))}
+              categories={categories.filter(item => item.active).map(item => item.name)}
+            >
             <div className="overflow-x-auto">
 
               <table className="w-full text-left">
@@ -600,6 +606,7 @@ export default async function ArticlesPage({
 
                   <tr className="text-[11px] uppercase tracking-wider text-slate-500">
 
+                    <th className="pl-[18px] py-[16px]"><SelectAllArticles /></th>
                     <th className="px-[20px] py-[16px]">
                       Article
                     </th>
@@ -638,6 +645,8 @@ export default async function ArticlesPage({
                         key={article.id}
                         className="border-t border-slate-800 hover:bg-slate-800/20 transition"
                       >
+
+                        <td className="pl-[18px] py-[18px]"><ArticleCheckbox id={article.id} title={article.title} /></td>
 
                         {/* ARTICLE DETAILS */}
 
@@ -859,6 +868,7 @@ export default async function ArticlesPage({
               </table>
 
             </div>
+            </BulkArticleControls>
 
           )}
 
