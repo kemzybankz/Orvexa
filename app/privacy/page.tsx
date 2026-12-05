@@ -20,7 +20,7 @@ export default function PrivacyPage() {
     >
 
       <p className="info-updated">
-        Last updated: December 5, 2026
+        Last updated: December 6, 2026
       </p>
 
       <InformationSection title="1. Introduction">
@@ -122,6 +122,13 @@ export default function PrivacyPage() {
           functionality.
         </p>
 
+      </InformationSection>
+
+      <InformationSection title="Optional website analytics">
+        <p>When enabled, Google Analytics 4 helps us understand visits, article popularity, approximate location, device type and engagement. We load this service only after you accept optional analytics. Google may process browser identifiers, cookies and technical information. We do not intentionally send newsletter tokens, account details or search query parameters to Google Analytics.</p>
+        <p>You can decline analytics without losing access to articles. Use the Analytics preferences button on public pages to change your choice or withdraw consent. Withdrawal stops future analytics collection in this browser and removes accessible Google Analytics cookies; it does not automatically delete information previously collected.</p>
+        <p>Learn more in <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's privacy policy</a> and <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">how Google uses information from partner sites</a>.</p>
+        <p>Our existing article-view counts are separate from optional Google Analytics.</p>
       </InformationSection>
 
       <InformationSection title="6. Advertising">

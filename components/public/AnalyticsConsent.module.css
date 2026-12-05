@@ -1,0 +1,10 @@
+.container { position: fixed; bottom: 16px; left: 16px; z-index: 1000; max-width: calc(100vw - 32px); font-family: inherit; }
+.panel { width: 420px; max-width: 100%; background: var(--surface); color: var(--body-text); border: 1px solid var(--border); border-top: 3px solid var(--gold); padding: 20px; border-radius: 12px; box-shadow: 0 8px 32px #0003; }
+.panel h2 { font-size: 19px; font-weight: 700; color: var(--heading); margin: 0 0 8px; }
+.panel p { font-size: 14px; line-height: 1.6; margin: 0 0 8px; }
+.panel a { color: var(--heading); text-decoration: underline; font-size: 13px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.actions button { flex: 1; min-width: 130px; padding: 10px; border: 1px solid var(--heading); border-radius: 6px; color: var(--heading); background: var(--surface); font-size: 13px; font-weight: 700; cursor: pointer; }
+.preference, .close { background: var(--surface); color: var(--heading); border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; font-size: 12px; cursor: pointer; }
+.close { margin-top: 10px; }
+.container button:focus-visible, .container a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
