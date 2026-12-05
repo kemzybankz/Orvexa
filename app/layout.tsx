@@ -6,6 +6,7 @@ import { getPublicSettings } from "../lib/public-settings";
 import ThemeProvider from "../components/public/ThemeProvider";
 
 import "./globals.css";
+export const dynamic = "force-dynamic";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
