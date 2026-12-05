@@ -1,0 +1,242 @@
+[
+  {
+    "number": 1,
+    "title": "The Hidden Digital Footprint You Leave Every Day — and How to Reduce It",
+    "category": "Digital Safety",
+    "slug": "hidden-digital-footprint-how-to-reduce-it",
+    "words": 694,
+    "references": 2
+  },
+  {
+    "number": 2,
+    "title": "How Artificial Intelligence Is Changing the Way We Think",
+    "category": "Artificial Intelligence",
+    "slug": "how-ai-is-changing-the-way-we-think",
+    "words": 613,
+    "references": 1
+  },
+  {
+    "number": 3,
+    "title": "Why Your Smartphone Slows Down Over Time",
+    "category": "Technology",
+    "slug": "why-your-smartphone-slows-down",
+    "words": 629,
+    "references": 2
+  },
+  {
+    "number": 4,
+    "title": "How to Recognise an AI-Generated Scam Before It's Too Late",
+    "category": "Digital Safety",
+    "slug": "recognise-ai-generated-scams",
+    "words": 631,
+    "references": 3
+  },
+  {
+    "number": 5,
+    "title": "The Invisible Cost of Free Apps",
+    "category": "Digital Life",
+    "slug": "invisible-cost-of-free-apps",
+    "words": 606,
+    "references": 3
+  },
+  {
+    "number": 6,
+    "title": "How Small Businesses Can Use AI Without a Large Budget",
+    "category": "Business",
+    "slug": "small-business-ai-on-a-budget",
+    "words": 619,
+    "references": 1
+  },
+  {
+    "number": 7,
+    "title": "What Happens to Your Data When You Delete an App?",
+    "category": "Digital Safety",
+    "slug": "what-happens-to-data-after-deleting-app",
+    "words": 631,
+    "references": 2
+  },
+  {
+    "number": 8,
+    "title": "How Artificial Intelligence Could Transform Healthcare in Africa",
+    "category": "Artificial Intelligence",
+    "slug": "ai-healthcare-opportunities-in-africa",
+    "words": 614,
+    "references": 2
+  },
+  {
+    "number": 9,
+    "title": "Why Digital Ownership Matters in a Subscription-Based World",
+    "category": "Digital Life",
+    "slug": "digital-ownership-subscription-world",
+    "words": 613,
+    "references": 2
+  },
+  {
+    "number": 10,
+    "title": "The Future of Battery Technology Beyond Lithium-Ion",
+    "category": "Innovation",
+    "slug": "future-battery-technology-beyond-lithium-ion",
+    "words": 606,
+    "references": 1
+  },
+  {
+    "number": 11,
+    "title": "How Cloud Computing Powers Your Everyday Life",
+    "category": "Technology",
+    "slug": "how-cloud-computing-powers-everyday-life",
+    "words": 606,
+    "references": 1
+  },
+  {
+    "number": 12,
+    "title": "How Cybercriminals Exploit Human Psychology",
+    "category": "Digital Safety",
+    "slug": "how-cybercriminals-exploit-human-psychology",
+    "words": 586,
+    "references": 2
+  },
+  {
+    "number": 13,
+    "title": "Will AI Replace Jobs or Redesign Them?",
+    "category": "Artificial Intelligence",
+    "slug": "will-ai-replace-jobs-or-redesign-them",
+    "words": 574,
+    "references": 2
+  },
+  {
+    "number": 14,
+    "title": "Why Digital Skills Are Becoming Essential for Every Career",
+    "category": "Business",
+    "slug": "digital-skills-essential-for-every-career",
+    "words": 581,
+    "references": 1
+  },
+  {
+    "number": 15,
+    "title": "The Attention Economy: Why Every App Wants Your Time",
+    "category": "Digital Life",
+    "slug": "attention-economy-why-apps-want-your-time",
+    "words": 608,
+    "references": 1
+  },
+  {
+    "number": 16,
+    "title": "How Quantum Computing Could Change Cybersecurity",
+    "category": "Innovation",
+    "slug": "quantum-computing-and-cybersecurity",
+    "words": 582,
+    "references": 2
+  },
+  {
+    "number": 17,
+    "title": "Why Your Internet Connection Is Slower Than Advertised",
+    "category": "Technology",
+    "slug": "why-internet-is-slower-than-advertised",
+    "words": 622,
+    "references": 1
+  },
+  {
+    "number": 18,
+    "title": "What Your Browser Knows About You",
+    "category": "Digital Safety",
+    "slug": "what-your-browser-knows-about-you",
+    "words": 604,
+    "references": 2
+  },
+  {
+    "number": 19,
+    "title": "The Environmental Cost of Artificial Intelligence",
+    "category": "Artificial Intelligence",
+    "slug": "environmental-cost-of-artificial-intelligence",
+    "words": 586,
+    "references": 2
+  },
+  {
+    "number": 20,
+    "title": "How Automation Can Help Small Businesses Grow",
+    "category": "Business",
+    "slug": "automation-for-small-business-growth",
+    "words": 605,
+    "references": 2
+  },
+  {
+    "number": 21,
+    "title": "How to Build Healthier Digital Habits",
+    "category": "Digital Life",
+    "slug": "build-healthier-digital-habits",
+    "words": 608,
+    "references": 1
+  },
+  {
+    "number": 22,
+    "title": "How Smart Cities Could Change Urban Life in Africa",
+    "category": "Innovation",
+    "slug": "smart-cities-urban-life-in-africa",
+    "words": 596,
+    "references": 2
+  },
+  {
+    "number": 23,
+    "title": "What Happens When You Store Files in the Cloud?",
+    "category": "Technology",
+    "slug": "what-happens-when-you-store-files-in-cloud",
+    "words": 605,
+    "references": 1
+  },
+  {
+    "number": 24,
+    "title": "Passkeys Explained: A Future Without Passwords?",
+    "category": "Digital Safety",
+    "slug": "passkeys-explained-passwordless-security",
+    "words": 588,
+    "references": 1
+  },
+  {
+    "number": 25,
+    "title": "Why AI Sometimes Gets Things Wrong",
+    "category": "Artificial Intelligence",
+    "slug": "why-ai-sometimes-gets-things-wrong",
+    "words": 588,
+    "references": 1
+  },
+  {
+    "number": 26,
+    "title": "How Digital Payments Are Transforming African Businesses",
+    "category": "Business",
+    "slug": "digital-payments-transforming-african-businesses",
+    "words": 589,
+    "references": 2
+  },
+  {
+    "number": 27,
+    "title": "How Recommendation Algorithms Shape What You See",
+    "category": "Digital Life",
+    "slug": "how-recommendation-algorithms-shape-what-you-see",
+    "words": 582,
+    "references": 1
+  },
+  {
+    "number": 28,
+    "title": "Can Technology Help Solve the Global Water Crisis?",
+    "category": "Innovation",
+    "slug": "technology-and-global-water-crisis",
+    "words": 578,
+    "references": 2
+  },
+  {
+    "number": 29,
+    "title": "Understanding the Technology Behind Satellite Internet",
+    "category": "Technology",
+    "slug": "how-satellite-internet-works",
+    "words": 608,
+    "references": 1
+  },
+  {
+    "number": 30,
+    "title": "How AI Can Help You Learn Faster Without Doing the Thinking for You",
+    "category": "Artificial Intelligence",
+    "slug": "learn-faster-with-ai-without-losing-critical-thinking",
+    "words": 637,
+    "references": 1
+  }
+]
