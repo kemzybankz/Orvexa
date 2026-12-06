@@ -80,7 +80,7 @@ export default async function ArticlesPage({
 
   const status =
     params.status === "published" ||
-    params.status === "draft"
+    params.status === "draft" || params.status === "scheduled"
       ? params.status
       : "";
 
@@ -97,7 +97,7 @@ export default async function ArticlesPage({
     let query = supabase
       .from("articles")
       .select(
-        "id, title, slug, category, status, author, cover_image, featured, views, created_at, updated_at",
+        "id, title, slug, category, status, author, cover_image, featured, views, created_at, updated_at, scheduled_at",
         { count: "exact" }
       );
 
@@ -109,7 +109,11 @@ export default async function ArticlesPage({
       query = query.eq("category", category);
     }
 
-    if (status) {
+    if (status === "scheduled") {
+      query = query.eq("status", "draft").not("scheduled_at", "is", null);
+    } else if (status === "draft") {
+      query = query.eq("status", "draft").is("scheduled_at", null);
+    } else if (status) {
       query = query.eq("status", status);
     }
 
@@ -513,6 +517,7 @@ export default async function ArticlesPage({
                 <option value="draft">
                   Draft
                 </option>
+                <option value="scheduled">Scheduled</option>
 
               </select>
 
@@ -743,7 +748,7 @@ export default async function ArticlesPage({
 
                             {article.status === "published"
                               ? "Published"
-                              : "Draft"}
+                              : article.scheduled_at ? "Scheduled" : "Draft"}
 
                           </span>
 
