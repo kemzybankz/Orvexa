@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -45,7 +45,12 @@ const workspace = [
   },
 
   {
-  label: "Subscribers",
+  label: "Scheduled articles",
+    href: "/admin/articles/scheduled",
+    icon: CalendarClock,
+  },
+  {
+    label: "Subscribers",
   href: "/admin/subscribers",
   icon: Users,
   enabled: true,
