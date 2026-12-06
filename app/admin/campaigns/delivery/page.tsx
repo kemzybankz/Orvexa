@@ -1,4 +1,5 @@
-﻿import RecoverDeliveries from "../../../../components/admin/RecoverDeliveries";
+import PauseNewsletterAutomation from "../../../../components/admin/PauseNewsletterAutomation";
+import RecoverDeliveries from "../../../../components/admin/RecoverDeliveries";
 import ProcessDelivery from "../../../../components/admin/ProcessDelivery";
 import Link from "next/link";
 import { redirect, notFound } from "next/navigation";
@@ -492,6 +493,11 @@ export default async function DeliveryPage({
         </div>
 
         {!databaseError && (
+          <>
+          <div className="text-xs text-slate-400">
+            {campaign.delivery_not_before ? `Scheduled: ${new Date(campaign.delivery_not_before).toLocaleString("en-GB",{timeZone:"Africa/Lagos"})} WAT` : "Manual delivery"}
+            {campaign.auto_delivery && <PauseNewsletterAutomation campaignId={campaign.id} />}
+          </div>
           <ProcessDelivery
             campaignId={campaign.id}
             queuedCount={counts.queued}
@@ -500,6 +506,7 @@ export default async function DeliveryPage({
               process.env.NEWSLETTER_SENDING_ENABLED === "true"
             }
           />
+          </>
         )}
 
         <RecoverDeliveries campaignId={campaign.id} />

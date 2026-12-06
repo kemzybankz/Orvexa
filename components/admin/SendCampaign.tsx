@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState, useRef, useId } from "react";
 import { useRouter } from "next/navigation";
@@ -33,6 +33,7 @@ export default function SendCampaign({
 
   const headingId = useId();
 
+  const [scheduledAt, setScheduledAt] = useState("");
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [confirmed, setConfirmed] = useState(false);
@@ -86,6 +87,7 @@ export default function SendCampaign({
 
           body: JSON.stringify({
             campaignId,
+            scheduledAt: scheduledAt ? new Date(scheduledAt + ":00+01:00").toISOString() : undefined,
           }),
         }
       );
@@ -196,7 +198,7 @@ export default function SendCampaign({
             <p className="text-[12px] text-slate-500 mt-[20px]">
 
               No emails have been sent yet.
-              Delivery processing is a separate step.
+              Manual delivery is a separate step unless you selected a scheduled delivery time.
 
             </p>
 
@@ -344,6 +346,11 @@ export default function SendCampaign({
 
             )}
 
+            <label className="block mt-5 text-sm text-slate-300">
+              Optional automatic delivery time (Nigeria / WAT)
+              <input type="datetime-local" value={scheduledAt} onChange={e=>setScheduledAt(e.target.value)} disabled={loading} className="block w-full mt-2 bg-[#080f1e] border border-slate-700 rounded-lg p-3 text-white" />
+              <span className="block text-xs mt-2 text-slate-400">Leave blank for manual delivery. Automatic delivery requires the server sending switches and scheduler to be enabled. Recipients are selected when queued.</span>
+            </label>
             {/* CONFIRMATION */}
 
             <label className="flex items-start gap-[12px] bg-[#080f1e] border border-slate-800 rounded-lg p-[15px] mt-[22px] cursor-pointer">

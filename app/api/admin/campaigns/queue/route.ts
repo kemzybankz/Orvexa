@@ -5,6 +5,7 @@ import { createClient } from "../../../../../lib/supabase/server";
 
 const queueSchema = z.object({
   campaignId: z.string().uuid(),
+  scheduledAt: z.string().datetime({offset:true}).optional(),
 });
 
 export async function POST(request: Request) {
@@ -48,12 +49,16 @@ export async function POST(request: Request) {
       );
     }
 
+    if (parsed.data.scheduledAt && Date.parse(parsed.data.scheduledAt) <= Date.now()+60000) {
+      return NextResponse.json({success:false,message:"Choose a publication time at least two minutes ahead."},{status:400});
+    }
     // QUEUE CAMPAIGN USING DATABASE FUNCTION
 
     const { data, error } = await supabase.rpc(
-      "queue_newsletter_campaign",
+      "orvexa_queue_scheduled_campaign",
       {
         p_campaign_id: parsed.data.campaignId,
+        p_due_at: parsed.data.scheduledAt ?? null,
       }
     );
 
