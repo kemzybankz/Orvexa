@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -18,6 +18,7 @@ import {
   X,
   Users,
   Mail,
+  Share2,
 } from "lucide-react";
 
 import { createClient } from "../../lib/supabase/client";
@@ -58,6 +59,7 @@ const workspace = [
 ];
 
 const management = [
+  { label: "Social Media", href: "/admin/social", icon: Share2, enabled: true },
 
     {
   label: "Campaigns",
