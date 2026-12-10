@@ -1058,7 +1058,7 @@ export default async function SubscribersPage({
         <footer className="flex flex-wrap justify-between gap-[10px] py-[30px] text-[11px] text-slate-500">
 
           <span>
-            Orvexa Audience Management
+            Kloptic Audience Management
           </span>
 
           <span>

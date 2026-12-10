@@ -1,4 +1,4 @@
-﻿/* eslint-disable @next/next/no-img-element */
+/* eslint-disable @next/next/no-img-element */
 
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -21,9 +21,9 @@ type Props = {
 };
 
 export const metadata: Metadata = {
-  title: "Search articles | Orvexa",
+  title: "Search articles | Kloptic",
   description:
-    "Explore articles, ideas and discoveries on Orvexa.",
+    "Explore articles, ideas and discoveries on Kloptic.",
   robots: {
     index: false,
     follow: true,
@@ -49,7 +49,7 @@ export default async function SearchPage({
 
   const settings = await getPublicSettings();
 
-  const siteName = settings.site_name || "Orvexa";
+  const siteName = settings.site_name || "Kloptic";
 
   const supabase = createPublicClient();
 
@@ -159,7 +159,7 @@ export default async function SearchPage({
   }
 
   return (
-    <main className="orvexa-public">
+    <main className="kloptic-public">
 
       <SiteHeader settings={settings} />
 

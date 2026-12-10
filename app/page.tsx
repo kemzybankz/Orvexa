@@ -1,4 +1,4 @@
-﻿import { absoluteUrl, getRobots } from "../lib/seo";
+import { absoluteUrl, getRobots } from "../lib/seo";
 import NewsletterSection from "../components/public/NewsletterSection";
 /* eslint-disable @next/next/no-img-element */
 
@@ -118,7 +118,7 @@ export default async function Home({
 
   const settings = await getPublicSettings();
 
-  const siteName = settings.site_name || "Orvexa";
+  const siteName = settings.site_name || "Kloptic";
 
   // ARTICLES PER PAGE FROM ADMIN SETTINGS
 
@@ -278,7 +278,7 @@ export default async function Home({
   }
 
   return (
-    <main className="orvexa-public">
+    <main className="kloptic-public">
 
       {/* REUSABLE WEBSITE HEADER */}
 

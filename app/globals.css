@@ -128,13 +128,13 @@ html[data-theme="dark"] {
    PUBLIC WEBSITE WRAPPER
 ================================ */
 
-.orvexa-public {
+.kloptic-public {
   min-height: 100vh;
   background: var(--background);
   color: var(--heading);
 }
 
-.orvexa-public :focus-visible {
+.kloptic-public :focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 4px;
 }
@@ -727,46 +727,46 @@ html[data-theme="dark"] .featured-tag {
    PUBLIC ARTICLE PAGE
 ================================ */
 
-.orvexa-article-page {
+.kloptic-article-page {
   min-height: 100vh;
   background: var(--background);
   color: var(--heading);
 }
 
-.orvexa-article-page h1 {
+.kloptic-article-page h1 {
   color: var(--heading);
   overflow-wrap: anywhere;
 }
 
-.orvexa-article-page .text-slate-500 {
+.kloptic-article-page .text-slate-500 {
   color: var(--muted);
 }
 
-.orvexa-article-page .text-slate-700 {
+.kloptic-article-page .text-slate-700 {
   color: var(--body-text);
 }
 
-.orvexa-article-page .border-slate-200 {
+.kloptic-article-page .border-slate-200 {
   border-color: var(--border);
 }
 
 /* PUBLIC RICH TEXT ARTICLE */
 
-.orvexa-article-content {
+.kloptic-article-content {
   font-size: 17px;
   line-height: 1.9;
   color: var(--body-text);
   overflow-wrap: anywhere;
 }
 
-.orvexa-article-content p {
+.kloptic-article-content p {
   margin: 0 0 20px;
 }
 
-.orvexa-article-content h1,
-.orvexa-article-content h2,
-.orvexa-article-content h3,
-.orvexa-article-content h4 {
+.kloptic-article-content h1,
+.kloptic-article-content h2,
+.kloptic-article-content h3,
+.kloptic-article-content h4 {
   font-family: 'Playfair Display', serif;
   color: var(--heading);
   font-weight: 700;
@@ -774,58 +774,58 @@ html[data-theme="dark"] .featured-tag {
   scroll-margin-top: 25px;
 }
 
-.orvexa-article-content h1 {
+.kloptic-article-content h1 {
   font-size: 36px;
   margin: 36px 0 20px;
 }
 
-.orvexa-article-content h2 {
+.kloptic-article-content h2 {
   font-size: 29px;
   margin: 32px 0 18px;
 }
 
-.orvexa-article-content h3 {
+.kloptic-article-content h3 {
   font-size: 24px;
   margin: 28px 0 16px;
 }
 
-.orvexa-article-content h4 {
+.kloptic-article-content h4 {
   font-size: 20px;
   margin: 24px 0 14px;
 }
 
-.orvexa-article-content strong,
-.orvexa-article-content b {
+.kloptic-article-content strong,
+.kloptic-article-content b {
   font-weight: 700;
   color: var(--heading);
 }
 
-.orvexa-article-content ul {
+.kloptic-article-content ul {
   list-style-type: disc;
   padding-left: 26px;
   margin: 20px 0;
 }
 
-.orvexa-article-content ol {
+.kloptic-article-content ol {
   list-style-type: decimal;
   padding-left: 26px;
   margin: 20px 0;
 }
 
-.orvexa-article-content li {
+.kloptic-article-content li {
   margin: 10px 0;
   padding-left: 4px;
 }
 
-.orvexa-article-content li p {
+.kloptic-article-content li p {
   margin-bottom: 6px;
 }
 
-.orvexa-article-content li::marker {
+.kloptic-article-content li::marker {
   color: var(--gold);
 }
 
-.orvexa-article-content blockquote {
+.kloptic-article-content blockquote {
   border-left: 4px solid var(--gold);
   background: var(--article-quote);
   padding: 20px 24px;
@@ -834,21 +834,21 @@ html[data-theme="dark"] .featured-tag {
   color: var(--body-text);
 }
 
-.orvexa-article-content blockquote p:last-child {
+.kloptic-article-content blockquote p:last-child {
   margin-bottom: 0;
 }
 
-.orvexa-article-content a {
+.kloptic-article-content a {
   color: var(--gold);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 
-.orvexa-article-content a:hover {
+.kloptic-article-content a:hover {
   color: var(--heading);
 }
 
-.orvexa-article-content img {
+.kloptic-article-content img {
   display: block;
   max-width: 100%;
   height: auto;
@@ -856,13 +856,13 @@ html[data-theme="dark"] .featured-tag {
   border-radius: 8px;
 }
 
-.orvexa-article-content hr {
+.kloptic-article-content hr {
   border: 0;
   border-top: 1px solid var(--border);
   margin: 35px 0;
 }
 
-.orvexa-article-content code {
+.kloptic-article-content code {
   font-family: monospace;
   font-size: 0.9em;
   background: var(--article-code);
@@ -870,7 +870,7 @@ html[data-theme="dark"] .featured-tag {
   border-radius: 4px;
 }
 
-.orvexa-article-content pre {
+.kloptic-article-content pre {
   background: var(--article-code);
   color: var(--body-text);
   border: 1px solid var(--border);
@@ -880,7 +880,7 @@ html[data-theme="dark"] .featured-tag {
   margin: 25px 0;
 }
 
-.orvexa-article-content pre code {
+.kloptic-article-content pre code {
   background: transparent;
   padding: 0;
 }
@@ -889,19 +889,19 @@ html[data-theme="dark"] .featured-tag {
    PUBLIC THEME UTILITY OVERRIDES
 ================================ */
 
-html[data-theme="dark"] .orvexa-public .text-slate-500 {
+html[data-theme="dark"] .kloptic-public .text-slate-500 {
   color: var(--muted);
 }
 
-html[data-theme="dark"] .orvexa-public .text-slate-700 {
+html[data-theme="dark"] .kloptic-public .text-slate-700 {
   color: var(--body-text);
 }
 
-html[data-theme="dark"] .orvexa-public .border-slate-200 {
+html[data-theme="dark"] .kloptic-public .border-slate-200 {
   border-color: var(--border);
 }
 
-html[data-theme="dark"] .orvexa-public .category-strip a[aria-current="page"] {
+html[data-theme="dark"] .kloptic-public .category-strip a[aria-current="page"] {
   color: var(--gold) !important;
 }
 
@@ -1076,24 +1076,24 @@ html[data-theme="dark"] .orvexa-public .category-strip a[aria-current="page"] {
     flex-direction: column;
   }
 
-  .orvexa-article-content {
+  .kloptic-article-content {
     font-size: 16px;
     line-height: 1.85;
   }
 
-  .orvexa-article-content h1 {
+  .kloptic-article-content h1 {
     font-size: 29px;
   }
 
-  .orvexa-article-content h2 {
+  .kloptic-article-content h2 {
     font-size: 25px;
   }
 
-  .orvexa-article-content h3 {
+  .kloptic-article-content h3 {
     font-size: 21px;
   }
 
-  .orvexa-article-content blockquote {
+  .kloptic-article-content blockquote {
     padding: 16px 18px;
   }
 }
@@ -1126,11 +1126,11 @@ html[data-theme="dark"] .orvexa-public .category-strip a[aria-current="page"] {
 }
 
 /* ==============================
-   ORVEXA ADMIN RICH TEXT EDITOR
+   KLOPTIC ADMIN RICH TEXT EDITOR
    KEEP THE ADMIN EDITOR DARK
 ================================ */
 
-.orvexa-editor-content {
+.kloptic-editor-content {
   color: #e2e8f0;
   min-height: 420px;
   padding: 24px;
@@ -1139,15 +1139,15 @@ html[data-theme="dark"] .orvexa-public .category-strip a[aria-current="page"] {
   overflow-wrap: anywhere;
 }
 
-.orvexa-editor-content:focus {
+.kloptic-editor-content:focus {
   outline: none;
 }
 
-.orvexa-editor-content p {
+.kloptic-editor-content p {
   margin: 0 0 16px;
 }
 
-.orvexa-editor-content h1 {
+.kloptic-editor-content h1 {
   font-size: 32px;
   font-weight: 700;
   line-height: 1.3;
@@ -1155,37 +1155,37 @@ html[data-theme="dark"] .orvexa-public .category-strip a[aria-current="page"] {
   color: #ffffff;
 }
 
-.orvexa-editor-content h2 {
+.kloptic-editor-content h2 {
   font-size: 25px;
   font-weight: 700;
   margin: 22px 0 14px;
   color: #ffffff;
 }
 
-.orvexa-editor-content h3 {
+.kloptic-editor-content h3 {
   font-size: 20px;
   font-weight: 600;
   margin: 18px 0 12px;
   color: #ffffff;
 }
 
-.orvexa-editor-content ul {
+.kloptic-editor-content ul {
   list-style-type: disc;
   padding-left: 26px;
   margin: 16px 0;
 }
 
-.orvexa-editor-content ol {
+.kloptic-editor-content ol {
   list-style-type: decimal;
   padding-left: 26px;
   margin: 16px 0;
 }
 
-.orvexa-editor-content li {
+.kloptic-editor-content li {
   margin: 8px 0;
 }
 
-.orvexa-editor-content blockquote {
+.kloptic-editor-content blockquote {
   border-left: 4px solid #d5ad65;
   background: #101a2c;
   padding: 16px 20px;
@@ -1194,12 +1194,12 @@ html[data-theme="dark"] .orvexa-public .category-strip a[aria-current="page"] {
   color: #94a3b8;
 }
 
-.orvexa-editor-content a {
+.kloptic-editor-content a {
   color: #d5ad65;
   text-decoration: underline;
 }
 
-.orvexa-editor-content img {
+.kloptic-editor-content img {
   display: block;
   max-width: 100%;
   height: auto;
@@ -1207,25 +1207,25 @@ html[data-theme="dark"] .orvexa-public .category-strip a[aria-current="page"] {
   margin: 22px auto;
 }
 
-.orvexa-editor-content hr {
+.kloptic-editor-content hr {
   border: 0;
   border-top: 1px solid #334155;
   margin: 28px 0;
 }
 
-.orvexa-editor-content pre {
+.kloptic-editor-content pre {
   background: #080f1e;
   border-radius: 8px;
   padding: 16px;
   overflow-x: auto;
 }
 
-.orvexa-editor-content .ProseMirror-selectednode {
+.kloptic-editor-content .ProseMirror-selectednode {
   outline: 2px solid #d5ad65;
 }
 
 @media (max-width: 640px) {
-  .orvexa-editor-content {
+  .kloptic-editor-content {
     min-height: 300px;
     padding: 16px;
     font-size: 14px;
@@ -1241,19 +1241,19 @@ html[data-theme="dark"] .orvexa-public .category-strip a[aria-current="page"] {
     scroll-behavior: auto;
   }
 
-  .orvexa-public *,
-  .orvexa-public *::before,
-  .orvexa-public *::after {
+  .kloptic-public *,
+  .kloptic-public *::before,
+  .kloptic-public *::after {
     transition: none !important;
     animation: none !important;
   }
 }
 
 /* ==================================
-   ORVEXA MOBILE NAVIGATION
+   KLOPTIC MOBILE NAVIGATION
 ================================== */
 
-.orvexa-site-header {
+.kloptic-site-header {
   position: relative;
   z-index: 100;
 }
@@ -1368,7 +1368,7 @@ html[data-theme="dark"] .orvexa-public .category-strip a[aria-current="page"] {
 
 /* MENU ANIMATION */
 
-@keyframes orvexa-menu-enter {
+@keyframes kloptic-menu-enter {
   from {
     opacity: 0;
     transform: translateY(-10px);
@@ -1383,11 +1383,11 @@ html[data-theme="dark"] .orvexa-public .category-strip a[aria-current="page"] {
 /* TABLET AND MOBILE NAVIGATION */
 
 @media (max-width: 900px) {
-  .orvexa-site-header .desktop-nav {
+  .kloptic-site-header .desktop-nav {
     display: none;
   }
 
-  .orvexa-site-header .header-button {
+  .kloptic-site-header .header-button {
     display: none;
   }
 
@@ -1408,7 +1408,7 @@ html[data-theme="dark"] .orvexa-public .category-strip a[aria-current="page"] {
     max-height: calc(100dvh - 84px);
     overflow-y: auto;
     overscroll-behavior: contain;
-    animation: orvexa-menu-enter 0.25s ease;
+    animation: kloptic-menu-enter 0.25s ease;
   }
 
   .mobile-menu-backdrop {
@@ -1420,7 +1420,7 @@ html[data-theme="dark"] .orvexa-public .category-strip a[aria-current="page"] {
     border: none;
   }
 
-  .orvexa-site-header .header-inner {
+  .kloptic-site-header .header-inner {
     position: relative;
     z-index: 101;
     background: var(--surface);
@@ -1443,7 +1443,7 @@ html[data-theme="dark"] .orvexa-public .category-strip a[aria-current="page"] {
     padding: 24px 20px;
   }
 
-  .orvexa-site-header .logo img {
+  .kloptic-site-header .logo img {
     max-width: 110px;
     max-height: 34px;
   }
@@ -1460,7 +1460,7 @@ html[data-theme="dark"] .orvexa-public .category-strip a[aria-current="page"] {
     height: 19px;
   }
 
-  .orvexa-site-header .header-actions {
+  .kloptic-site-header .header-actions {
     gap: 6px;
   }
 
@@ -1482,7 +1482,7 @@ html[data-theme="dark"] .orvexa-public .category-strip a[aria-current="page"] {
 }
 
 /* ==================================
-   ORVEXA PUBLIC SEARCH
+   KLOPTIC PUBLIC SEARCH
 ================================== */
 
 .public-search-button,
@@ -1530,7 +1530,7 @@ html[data-theme="dark"] .orvexa-public .category-strip a[aria-current="page"] {
   border-radius: 14px;
   padding: 35px;
   box-shadow: 0 25px 80px rgba(0, 0, 0, 0.2);
-  animation: orvexa-menu-enter 0.25s ease;
+  animation: kloptic-menu-enter 0.25s ease;
 }
 
 .search-dialog-header {
@@ -1863,21 +1863,21 @@ html[data-theme="dark"] .orvexa-public .category-strip a[aria-current="page"] {
 }
 
 @media (max-width: 420px) {
-  .orvexa-site-header .header-inner {
+  .kloptic-site-header .header-inner {
     padding-left: 10px;
     padding-right: 10px;
     gap: 6px;
   }
 
-  .orvexa-site-header .header-actions {
+  .kloptic-site-header .header-actions {
     gap: 5px;
   }
 
-  .orvexa-site-header .logo {
+  .kloptic-site-header .logo {
     font-size: 19px;
   }
 
-  .orvexa-site-header .logo img {
+  .kloptic-site-header .logo img {
     max-width: 90px;
   }
 
@@ -1899,10 +1899,10 @@ html[data-theme="dark"] .orvexa-public .category-strip a[aria-current="page"] {
 }
 
 /* ==================================
-   ORVEXA PUBLIC ARTICLE PAGINATION
+   KLOPTIC PUBLIC ARTICLE PAGINATION
 ================================== */
 
-.orvexa-pagination {
+.kloptic-pagination {
   margin-top: 40px;
   padding-top: 28px;
   border-top: 1px solid var(--border);
@@ -1976,7 +1976,7 @@ html[data-theme="dark"] .orvexa-public .category-strip a[aria-current="page"] {
 /* MOBILE PAGINATION */
 
 @media (max-width: 650px) {
-  .orvexa-pagination {
+  .kloptic-pagination {
     margin-top: 28px;
     gap: 14px;
   }
@@ -2174,7 +2174,7 @@ html[data-theme="dark"] .newsletter-unsubscribe-button:hover {
 }
 
 /* ==================================
-   ORVEXA NEWSLETTER SUBSCRIPTION
+   KLOPTIC NEWSLETTER SUBSCRIPTION
 ================================== */
 
 .newsletter-inner {
@@ -2402,7 +2402,7 @@ html[data-theme="dark"] .newsletter-form-error {
 }
 
 /* =========================================
-   ORVEXA INFORMATION PAGES
+   KLOPTIC INFORMATION PAGES
 ========================================= */
 
 .info-page {
@@ -2962,10 +2962,10 @@ html[data-theme="dark"] .newsletter-form-error {
   }
 }
 /* =========================================
-   ORVEXA LIVE ADVERTISEMENTS
+   KLOPTIC LIVE ADVERTISEMENTS
 ========================================= */
 
-.orvexa-advertisement {
+.kloptic-advertisement {
   display: block;
   width: 100%;
   min-width: 0;
@@ -2974,7 +2974,7 @@ html[data-theme="dark"] .newsletter-form-error {
   text-align: center;
 }
 
-.orvexa-advertisement-label {
+.kloptic-advertisement-label {
   display: block;
   font-size: 9px;
   font-weight: 500;
@@ -2983,34 +2983,34 @@ html[data-theme="dark"] .newsletter-form-error {
   margin-bottom: 12px;
 }
 
-.orvexa-advertisement .adsbygoogle {
+.kloptic-advertisement .adsbygoogle {
   display: block;
   width: 100%;
 }
 
-.orvexa-advertisement[data-placement="home-banner"] {
+.kloptic-advertisement[data-placement="home-banner"] {
   min-height: 110px;
 }
 
-.orvexa-advertisement[data-placement="article-top"],
-.orvexa-advertisement[data-placement="article-bottom"] {
+.kloptic-advertisement[data-placement="article-top"],
+.kloptic-advertisement[data-placement="article-bottom"] {
   min-height: 260px;
 }
 
-.orvexa-advertisement[data-placement="sidebar"] {
+.kloptic-advertisement[data-placement="sidebar"] {
   min-height: 280px;
 }
 
-[data-theme="dark"] .orvexa-advertisement-label {
+[data-theme="dark"] .kloptic-advertisement-label {
   color: #94a3b8;
 }
 
 @media (max-width: 600px) {
-  .orvexa-advertisement {
+  .kloptic-advertisement {
     margin-block: 24px;
   }
 
-  .orvexa-advertisement[data-placement="home-banner"] {
+  .kloptic-advertisement[data-placement="home-banner"] {
     min-height: 100px;
   }
 }

@@ -72,7 +72,7 @@ export default function RichTextEditor({
     editorProps: {
       attributes: {
         class:
-          "orvexa-editor-content min-h-[350px] p-[20px] outline-none",
+          "kloptic-editor-content min-h-[350px] p-[20px] outline-none",
       },
     },
 
@@ -461,7 +461,7 @@ export default function RichTextEditor({
       <div className="flex flex-wrap justify-between gap-[12px] bg-[#192438] border-t border-slate-700 px-[16px] py-[12px]">
 
         <span className="text-xs text-slate-400">
-          Orvexa Rich Text Editor
+          Kloptic Rich Text Editor
         </span>
 
         <span className="text-xs text-slate-400">

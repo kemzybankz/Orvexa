@@ -504,7 +504,7 @@ const totalViews = Number(
                             </Link>
 
                             <p className="text-[10px] text-slate-500 mt-[5px]">
-                              {article.author || "Orvexa Editorial"}
+                              {article.author || "Kloptic Editorial"}
                             </p>
 
                           </div>
@@ -646,7 +646,7 @@ const totalViews = Number(
         <footer className="flex flex-wrap justify-between gap-[12px] mt-[35px] pt-[24px] border-t border-slate-800 text-[11px] text-slate-500">
 
           <span>
-            © 2026 Orvexa Editorial Workspace
+            © 2026 Kloptic Editorial Workspace
           </span>
 
           <span>

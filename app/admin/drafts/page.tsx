@@ -200,7 +200,7 @@ export default async function DraftsPage() {
                     />
 
                     <span className="text-[11px] text-slate-500 tracking-widest">
-                      ORVEXA EDITORIAL
+                      KLOPTIC EDITORIAL
                     </span>
 
                   </div>
@@ -292,7 +292,7 @@ export default async function DraftsPage() {
 
         <footer className="flex flex-wrap justify-between gap-[12px] py-[30px] text-[11px] text-slate-500">
 
-          <span>Orvexa Editorial Workspace</span>
+          <span>Kloptic Editorial Workspace</span>
 
           <span>Know more. See further.</span>
 

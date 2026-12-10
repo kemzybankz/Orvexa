@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
@@ -55,7 +55,7 @@ export default function SiteHeader({
 
   const menuOpen = openPath === pathname;
 
-  const siteName = settings.site_name || "Orvexa";
+  const siteName = settings.site_name || "Kloptic";
 
   function closeMenu() {
     setOpenPath(null);
@@ -116,7 +116,7 @@ export default function SiteHeader({
   }, []);
 
   return (
-    <header className="site-header orvexa-site-header">
+    <header className="site-header kloptic-site-header">
 
       <div className="header-inner">
 

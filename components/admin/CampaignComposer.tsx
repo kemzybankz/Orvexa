@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
@@ -417,7 +417,7 @@ export default function CampaignComposer({
                     onChange={(e) =>
                       setTitle(e.target.value)
                     }
-                    placeholder="The Orvexa Weekly — Edition 001"
+                    placeholder="The Kloptic Weekly — Edition 001"
                     maxLength={150}
                     required
                     className={inputStyle}

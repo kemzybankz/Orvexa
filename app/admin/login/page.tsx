@@ -53,7 +53,7 @@ export default function AdminLogin() {
 
         <div className="text-center mb-8">
           <h1 className="text-4xl font-bold tracking-[6px] text-[#d5ad65]">
-            ORVEXA.
+            KLOPTIC.
           </h1>
 
           <p className="text-xs tracking-widest text-slate-400 mt-3">
@@ -138,7 +138,7 @@ export default function AdminLogin() {
         </div>
 
         <p className="text-xs text-center text-slate-500 mt-8">
-          © 2026 Orvexa. All rights reserved.
+          © 2026 Kloptic. All rights reserved.
         </p>
 
       </div>

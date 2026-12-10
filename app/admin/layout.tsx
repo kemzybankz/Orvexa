@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import AdminShell from "../../components/admin/AdminShell";
 
 export const metadata: Metadata = {
-  title: "Orvexa | Editorial Workspace",
+  title: "Kloptic | Editorial Workspace",
   robots: {
     index: false,
     follow: false,

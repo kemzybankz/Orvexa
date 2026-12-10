@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { redirect, notFound } from "next/navigation";
 import { revalidatePath } from "next/cache";
 
@@ -204,7 +204,7 @@ export default async function EditArticle({
 
         author:
           String(formData.get("author") || "").trim() ||
-          "Orvexa Editorial",
+          "Kloptic Editorial",
 
         cover_image: coverImage || null,
 
@@ -615,7 +615,7 @@ export default async function EditArticle({
                     name="author"
                     defaultValue={
                       article.author ||
-                      "Orvexa Editorial"
+                      "Kloptic Editorial"
                     }
                     className={inputStyle}
                   />
@@ -787,7 +787,7 @@ export default async function EditArticle({
                 <div className="bg-white rounded-lg p-[20px]">
 
                   <p className="text-[12px] text-slate-500 break-all">
-                    Orvexa / articles / {article.slug}
+                    Kloptic / articles / {article.slug}
                   </p>
 
                   <h3 className="text-[#1a0dab] text-[18px] font-medium mt-[8px] break-words">
@@ -851,7 +851,7 @@ export default async function EditArticle({
         <footer className="flex flex-wrap justify-between gap-[12px] py-[30px] text-[11px] text-slate-500">
 
           <span>
-            Orvexa Editorial Workspace
+            Kloptic Editorial Workspace
           </span>
 
           <span>

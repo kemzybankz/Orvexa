@@ -22,7 +22,7 @@ const geistMono = Geist_Mono({
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getPublicSettings();
 
-  const siteName = settings.site_name || "Orvexa";
+  const siteName = settings.site_name || "Kloptic";
 
   const title =
     settings.meta_title ||

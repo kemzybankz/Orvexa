@@ -739,7 +739,7 @@ export default async function DeliveryPage({
         </section>
 
         <footer className="py-7 text-[11px] text-slate-500">
-          Orvexa Newsletter Delivery Workspace
+          Kloptic Newsletter Delivery Workspace
         </footer>
 
       </div>

@@ -66,6 +66,6 @@ export function getEmailClient() {
 export function getNewsletterSender() {
   return (
     process.env.NEWSLETTER_FROM ||
-    "Orvexa <onboarding@resend.dev>"
+    "Kloptic <onboarding@resend.dev>"
   );
 }

@@ -32,17 +32,17 @@ export type SiteSettings = {
 export const defaultSettings: SiteSettings = {
   id: 1,
 
-  site_name: "Orvexa",
+  site_name: "Kloptic",
 
   tagline: "Know more. See further.",
 
   site_description:
     "Ideas, insights and discoveries for a changing world.",
 
-  contact_email: "hello@orvexa.com",
+  contact_email: "",
 
-  logo_url: "",
-  favicon_url: "",
+  logo_url: "https://orvexa-umber.vercel.app/brand/kloptic-logo.webp",
+  favicon_url: "https://orvexa-umber.vercel.app/brand/kloptic-icon.png",
 
   facebook_url: "",
   instagram_url: "",
@@ -51,10 +51,10 @@ export const defaultSettings: SiteSettings = {
   youtube_url: "",
   tiktok_url: "",
 
-  default_author: "Orvexa Editorial",
+  default_author: "Kloptic Editorial",
 
   meta_title:
-    "Orvexa - Know more. See further.",
+    "Kloptic - Know more. See further.",
 
   meta_description:
     "Discover insights, technology, ideas and opportunities shaping the world around us.",

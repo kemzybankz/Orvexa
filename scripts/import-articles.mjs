@@ -1,4 +1,4 @@
-// Orvexa editorial importer. Preview by default; database access only with --apply.
+// Kloptic editorial importer. Preview by default; database access only with --apply.
 import { readFile, access } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -39,7 +39,7 @@ async function main() {
   }
   if (!siteArg) throw new Error('Supply --site-url=https://your-live-domain so the existing admin editor accepts the cover URLs.');
   const site = new URL(siteArg.slice('--site-url='.length));
-  if (site.protocol !== 'https:' || site.username || site.password || site.search || site.hash || site.pathname !== '/' || ['localhost','127.0.0.1'].includes(site.hostname)) throw new Error('Use the HTTPS origin of your deployed Orvexa website.');
+  if (site.protocol !== 'https:' || site.username || site.password || site.search || site.hash || site.pathname !== '/' || ['localhost','127.0.0.1'].includes(site.hostname)) throw new Error('Use the HTTPS origin of your deployed Kloptic website.');
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.SUPABASE_SECRET_KEY;
   if (!url || !key) throw new Error('Missing NEXT_PUBLIC_SUPABASE_URL or SUPABASE_SECRET_KEY. Use your existing local .env.local file.');

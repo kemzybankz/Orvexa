@@ -280,32 +280,32 @@ export default function SettingsForm({
     {
       label: "Facebook",
       key: "facebook_url",
-      placeholder: "https://facebook.com/orvexa",
+      placeholder: "https://facebook.com/kloptic",
     },
     {
       label: "Instagram",
       key: "instagram_url",
-      placeholder: "https://instagram.com/orvexa",
+      placeholder: "https://instagram.com/kloptic",
     },
     {
       label: "X / Twitter",
       key: "twitter_url",
-      placeholder: "https://x.com/orvexa",
+      placeholder: "https://x.com/kloptic",
     },
     {
       label: "LinkedIn",
       key: "linkedin_url",
-      placeholder: "https://linkedin.com/company/orvexa",
+      placeholder: "https://linkedin.com/company/kloptic",
     },
     {
       label: "YouTube",
       key: "youtube_url",
-      placeholder: "https://youtube.com/@orvexa",
+      placeholder: "https://youtube.com/@kloptic",
     },
     {
       label: "TikTok",
       key: "tiktok_url",
-      placeholder: "https://tiktok.com/@orvexa",
+      placeholder: "https://tiktok.com/@kloptic",
     },
   ] as const;
 
@@ -453,7 +453,7 @@ export default function SettingsForm({
                     )
                   }
                   className={inputStyle}
-                  placeholder="Orvexa"
+                  placeholder="Kloptic"
                 />
 
               </div>
@@ -529,7 +529,7 @@ export default function SettingsForm({
                   )
                 }
                 className={inputStyle}
-                placeholder="hello@orvexa.com"
+                placeholder="Your verified contact email"
               />
 
               <p className="text-[11px] text-slate-500 mt-[8px]">

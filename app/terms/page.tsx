@@ -6,9 +6,9 @@ import InformationPage, {
 } from "../../components/public/InformationPage";
 
 export const metadata: Metadata = {
-  title: "Terms and Conditions | Orvexa",
+  title: "Terms and Conditions | Kloptic",
   description:
-    "Read the terms governing access to and use of the Orvexa website and its content.",
+    "Read the terms governing access to and use of the Kloptic website and its content.",
 };
 
 export default function TermsPage() {
@@ -16,7 +16,7 @@ export default function TermsPage() {
     <InformationPage
       label="Terms & Conditions"
       title="Terms of use."
-      description="The principles and conditions governing your use of the Orvexa website and its services."
+      description="The principles and conditions governing your use of the Kloptic website and its services."
     >
 
       <p className="info-updated">
@@ -27,7 +27,7 @@ export default function TermsPage() {
 
         <p>
           These Terms and Conditions apply to access
-          and use of Orvexa, its articles, newsletter
+          and use of Kloptic, its articles, newsletter
           and related website services.
         </p>
 
@@ -41,7 +41,7 @@ export default function TermsPage() {
       <InformationSection title="2. Website content">
 
         <p>
-          Orvexa publishes information for general
+          Kloptic publishes information for general
           educational, informational and editorial
           purposes.
         </p>
@@ -87,7 +87,7 @@ export default function TermsPage() {
       <InformationSection title="4. Acceptable use">
 
         <p>
-          Visitors must not use Orvexa to:
+          Visitors must not use Kloptic to:
         </p>
 
         <ul>
@@ -119,7 +119,7 @@ export default function TermsPage() {
       <InformationSection title="5. External links">
 
         <p>
-          Orvexa may link to third-party websites,
+          Kloptic may link to third-party websites,
           products, services and resources.
         </p>
 
@@ -134,7 +134,7 @@ export default function TermsPage() {
       <InformationSection title="6. Advertising and partnerships">
 
         <p>
-          Orvexa may generate revenue through
+          Kloptic may generate revenue through
           advertisements, sponsorships, affiliate
           relationships or other commercial arrangements.
         </p>
@@ -177,7 +177,7 @@ export default function TermsPage() {
 
         <p>
           To the extent permitted by applicable law,
-          Orvexa does not guarantee the completeness,
+          Kloptic does not guarantee the completeness,
           accuracy or uninterrupted availability of
           website content.
         </p>

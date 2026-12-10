@@ -6,9 +6,9 @@ import InformationPage, {
 } from "../../components/public/InformationPage";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Orvexa",
+  title: "Privacy Policy | Kloptic",
   description:
-    "Learn how Orvexa collects, uses, protects and manages personal information.",
+    "Learn how Kloptic collects, uses, protects and manages personal information.",
 };
 
 export default function PrivacyPage() {
@@ -16,7 +16,7 @@ export default function PrivacyPage() {
     <InformationPage
       label="Privacy Policy"
       title="Your privacy matters."
-      description="Understand how information is collected, used and protected when you interact with Orvexa."
+      description="Understand how information is collected, used and protected when you interact with Kloptic."
     >
 
       <p className="info-updated">
@@ -26,7 +26,7 @@ export default function PrivacyPage() {
       <InformationSection title="1. Introduction">
 
         <p>
-          This Privacy Policy describes how Orvexa
+          This Privacy Policy describes how Kloptic
           handles personal information collected through
           our website, newsletter and communications.
         </p>
@@ -110,7 +110,7 @@ export default function PrivacyPage() {
       <InformationSection title="5. Cookies and browser storage">
 
         <p>
-          Orvexa uses or may use browser storage
+          Kloptic uses or may use browser storage
           technologies to support website functionality,
           theme preferences, security and analytics.
         </p>
@@ -134,7 +134,7 @@ export default function PrivacyPage() {
       <InformationSection title="6. Advertising">
 
         <p>
-          Orvexa may display third-party advertising,
+          Kloptic may display third-party advertising,
           including advertisements provided through
           Google AdSense, when advertising services
           are enabled.
@@ -277,7 +277,7 @@ export default function PrivacyPage() {
       <InformationSection title="11. Children's privacy">
 
         <p>
-          Orvexa is intended for a general audience
+          Kloptic is intended for a general audience
           and is not specifically directed at children.
           We do not intend to knowingly collect
           children's personal information without

@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import {
@@ -772,7 +772,7 @@ export default async function CampaignsPage({
         </div>
 
         <footer className="flex flex-wrap justify-between gap-3 py-7 text-[11px] text-slate-500">
-          <span>Orvexa Newsletter Workspace</span>
+          <span>Kloptic Newsletter Workspace</span>
           <span>Stay curious. Stay informed.</span>
         </footer>
 

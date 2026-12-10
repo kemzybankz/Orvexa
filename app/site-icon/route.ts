@@ -1,11 +1,11 @@
 import { getPublicSettings } from "../../lib/public-settings";
 
-export async function GET() {
+export async function GET(request: Request) {
   const settings = await getPublicSettings();
 
   if (settings.favicon_url) {
     try {
-      const url = new URL(settings.favicon_url);
+      const url = new URL(settings.favicon_url, request.url);
 
       if (
         url.protocol === "https:" ||
@@ -28,7 +28,7 @@ export async function GET() {
         font-size="38"
         font-weight="bold"
         text-anchor="middle"
-        fill="#ffffff">O</text>
+        fill="#ffffff">K</text>
       <circle cx="49" cy="45"
         r="4" fill="#c39a61"/>
     </svg>

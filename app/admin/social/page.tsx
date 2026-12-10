@@ -26,7 +26,7 @@ function link(slug:string,platform:string) {
 function caption(article:{title:string;excerpt:string|null},platform:string) {
   const clean = (s:string) => s.replace(/\s+/g," ").trim();
   const title = clean(article.title);
-  if (platform === "x") return Array.from(title).slice(0,200).join("") + "\n\nRead more on Orvexa.";
+  if (platform === "x") return Array.from(title).slice(0,200).join("") + "\n\nRead more on Kloptic.";
   return `${title}\n\n${clean(article.excerpt || "Explore the full article for more insights.")}\n\nKnow more. See further.`;
 }
 async function submit(form:FormData) {

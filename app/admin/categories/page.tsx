@@ -635,7 +635,7 @@ export default async function CategoriesPage({
 
         <footer className="flex flex-wrap justify-between gap-[12px] py-[30px] text-[11px] text-slate-500">
 
-          <span>Orvexa Editorial Workspace</span>
+          <span>Kloptic Editorial Workspace</span>
 
           <span>Know more. See further.</span>
 

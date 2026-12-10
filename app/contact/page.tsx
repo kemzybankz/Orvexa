@@ -15,9 +15,9 @@ import InformationPage, {
 } from "../../components/public/InformationPage";
 
 export const metadata: Metadata = {
-  title: "Contact Us | Orvexa",
+  title: "Contact Us | Kloptic",
   description:
-    "Contact Orvexa for editorial enquiries, corrections, advertising, partnerships and general feedback.",
+    "Contact Kloptic for editorial enquiries, corrections, advertising, partnerships and general feedback.",
 };
 
 const enquiries = [
@@ -25,7 +25,7 @@ const enquiries = [
     icon: MessageSquare,
     title: "General enquiries",
     description:
-      "Questions, suggestions and feedback about Orvexa.",
+      "Questions, suggestions and feedback about Kloptic.",
     subject: "General enquiry",
   },
   {
@@ -67,7 +67,7 @@ export default function ContactPage() {
         <p>
           Whether you have a question about an article,
           want to suggest a story or are interested in
-          working with Orvexa, we would like to hear
+          working with Kloptic, we would like to hear
           from you.
         </p>
 
@@ -77,7 +77,7 @@ export default function ContactPage() {
 
           <div>
 
-            <small>CONTACT ORVEXA</small>
+            <small>CONTACT KLOPTIC</small>
 
             {email ? (
               <a href={`mailto:${email}`}>

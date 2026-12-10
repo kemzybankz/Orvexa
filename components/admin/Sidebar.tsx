@@ -33,7 +33,7 @@ export default function Sidebar() {
           href="/admin"
           className="text-3xl font-bold tracking-widest text-[#d5ad65]"
         >
-          ORVEXA.
+          KLOPTIC.
         </Link>
 
         <p className="text-xs text-slate-500 mt-2">

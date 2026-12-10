@@ -1,4 +1,4 @@
-﻿import { absoluteUrl } from "../../lib/seo";
+import { absoluteUrl } from "../../lib/seo";
 
 type Props = {
   siteName?: string;
@@ -17,14 +17,14 @@ type Props = {
 
 export default function ArticleStructuredData({
   article,
-  siteName = "Orvexa",
+  siteName = "Kloptic",
 }: Props) {
   const url = absoluteUrl(
     `/articles/${encodeURIComponent(article.slug)}`
   );
 
   const author =
-    article.author || "Orvexa Editorial";
+    article.author || "Kloptic Editorial";
 
   const data = {
     "@context": "https://schema.org",
@@ -52,7 +52,7 @@ export default function ArticleStructuredData({
     inLanguage: "en",
     author: {
       "@type":
-        author === "Orvexa Editorial"
+        author === "Kloptic Editorial"
           ? "Organization"
           : "Person",
       name: author,

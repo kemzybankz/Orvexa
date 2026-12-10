@@ -12,7 +12,7 @@ import SiteHeader from "../../../components/public/SiteHeader";
 import ConfirmSubscription from "../../../components/public/ConfirmSubscription";
 
 export const metadata: Metadata = {
-  title: "Confirm subscription | Orvexa",
+  title: "Confirm subscription | Kloptic",
   robots: {
     index: false,
     follow: false,
@@ -41,7 +41,7 @@ export default async function ConfirmPage({
   const validToken = /^[a-f0-9]{64}$/.test(token);
 
   return (
-    <main className="orvexa-public">
+    <main className="kloptic-public">
 
       <SiteHeader settings={settings} />
 

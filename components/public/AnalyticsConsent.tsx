@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
@@ -81,7 +81,7 @@ export default function AnalyticsConsent() {
   return <aside className={styles.container} aria-label="Analytics preferences">
     {choice === "undecided" || open ? <section className={styles.panel} aria-labelledby="analytics-heading">
       <h2 id="analytics-heading">Your privacy, your choice</h2>
-      <p>Optional analytics helps Orvexa understand which articles readers find useful. You can accept or decline without affecting access to our website.</p>
+      <p>Optional analytics helps Kloptic understand which articles readers find useful. You can accept or decline without affecting access to our website.</p>
       <a href="/privacy">Privacy policy</a>
       <div className={styles.actions}>
         <button type="button" onClick={() => choose("rejected")}>Reject analytics</button>

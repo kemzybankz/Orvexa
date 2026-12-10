@@ -82,7 +82,7 @@ export async function POST(request: Request) {
 
     const settings = await getSiteSettings(supabase);
 
-    const siteName = settings.site_name || "Orvexa";
+    const siteName = settings.site_name || "Kloptic";
 
     const { subject, previewText, content } = parsed.data;
 

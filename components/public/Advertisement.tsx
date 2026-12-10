@@ -1,4 +1,4 @@
-﻿import AdSenseUnit from "./AdSenseUnit";
+import AdSenseUnit from "./AdSenseUnit";
 
 import {
   normalizePublisherId,
@@ -41,10 +41,10 @@ export default async function Advertisement({
   return (
     <aside
       aria-label="Advertisement"
-      className={`orvexa-advertisement ${className}`}
+      className={`kloptic-advertisement ${className}`}
       data-placement={placement}
     >
-      <span className="orvexa-advertisement-label">
+      <span className="kloptic-advertisement-label">
         ADVERTISEMENT
       </span>
 

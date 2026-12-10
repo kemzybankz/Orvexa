@@ -50,7 +50,7 @@ export default async function NewCampaignPage() {
       activeSubscribers={
         subscriberResult.count || 0
       }
-      siteName={settings.site_name || "Orvexa"}
+      siteName={settings.site_name || "Kloptic"}
     />
   );
 }

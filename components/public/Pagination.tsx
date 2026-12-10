@@ -77,7 +77,7 @@ export default function Pagination({
   );
 
   return (
-    <div className="orvexa-pagination">
+    <div className="kloptic-pagination">
 
       {/* ARTICLE COUNT */}
 

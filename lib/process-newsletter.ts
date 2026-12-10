@@ -259,7 +259,7 @@ export async function processNewsletter(campaignId: string, automatic = false) {
         subject: campaign.subject,
         previewText: campaign.preview_text || "",
         content: campaign.content,
-        siteName: settings.site_name || "Orvexa",
+        siteName: settings.site_name || "Kloptic",
         siteUrl,
         unsubscribeUrl,
       });

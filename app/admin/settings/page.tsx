@@ -88,7 +88,7 @@ export default async function SettingsPage() {
         <footer className="flex flex-wrap items-center justify-between gap-[12px] py-[30px] text-[11px] text-slate-500">
 
           <span>
-            Orvexa Editorial Workspace
+            Kloptic Editorial Workspace
           </span>
 
           <span>

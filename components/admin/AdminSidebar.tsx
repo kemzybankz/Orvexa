@@ -146,7 +146,7 @@ export default function AdminSidebar({
         <Link href="/admin" onClick={onClose}>
 
           <span className="text-[26px] font-bold tracking-tight text-white">
-            ORVEXA<span className="text-[#d5ad65]">.</span>
+            KLOPTIC<span className="text-[#d5ad65]">.</span>
           </span>
 
           <p className="text-[9px] tracking-[2px] text-slate-500 mt-[5px]">
@@ -303,7 +303,7 @@ export default function AdminSidebar({
           <div>
 
             <p className="text-[12px] font-semibold">
-              Orvexa Admin
+              Kloptic Admin
             </p>
 
             <p className="text-[10px] text-slate-500 mt-[3px]">

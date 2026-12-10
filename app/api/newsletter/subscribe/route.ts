@@ -1,4 +1,4 @@
-﻿import { NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 
 import { createAdminClient } from "../../../../lib/supabase/admin";
 import { getSiteSettings } from "../../../../lib/settings";
@@ -206,10 +206,10 @@ export async function POST(request: Request) {
 
         to: email,
 
-        subject: "Confirm your Orvexa subscription",
+        subject: "Confirm your Kloptic subscription",
 
         text: `
-Welcome to Orvexa.
+Welcome to Kloptic.
 
 Thank you for subscribing to our newsletter.
 
@@ -224,7 +224,7 @@ you can ignore this email.
 Cancel your subscription:
 ${unsubscribeUrl.toString()}
 
-Orvexa - Know more. See further.
+Kloptic - Know more. See further.
         `,
 
         html: `
@@ -272,7 +272,7 @@ Orvexa - Know more. See further.
           font-weight:800;
           letter-spacing:-1px;
         ">
-          ORVEXA<span style="color:#c39a61;">.</span>
+          KLOPTIC<span style="color:#c39a61;">.</span>
         </div>
 
         <p style="
@@ -295,7 +295,7 @@ Orvexa - Know more. See further.
           font-weight:700;
           letter-spacing:2px;
         ">
-          THE ORVEXA NEWSLETTER
+          THE KLOPTIC NEWSLETTER
         </p>
 
         <h1 style="
@@ -312,7 +312,7 @@ Orvexa - Know more. See further.
           font-size:15px;
           line-height:1.8;
         ">
-          Thank you for subscribing to Orvexa.
+          Thank you for subscribing to Kloptic.
           You're one step away from discovering
           fresh perspectives, insightful articles
           and ideas shaping our world.
@@ -394,7 +394,7 @@ Orvexa - Know more. See further.
           font-size:11px;
           line-height:1.8;
         ">
-          © ${new Date().getFullYear()} ORVEXA.
+          © ${new Date().getFullYear()} KLOPTIC.
           All rights reserved.
         </p>
 

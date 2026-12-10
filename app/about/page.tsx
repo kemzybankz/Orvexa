@@ -12,9 +12,9 @@ import InformationPage, {
 } from "../../components/public/InformationPage";
 
 export const metadata: Metadata = {
-  title: "About Us | Orvexa",
+  title: "About Us | Kloptic",
   description:
-    "Discover Orvexa, our mission, editorial values and commitment to meaningful digital journalism.",
+    "Discover Kloptic, our mission, editorial values and commitment to meaningful digital journalism.",
 };
 
 const values = [
@@ -55,7 +55,7 @@ export default function AboutPage() {
       <InformationSection title="Who we are">
 
         <p>
-          Orvexa is a digital publication created for
+          Kloptic is a digital publication created for
           curious minds who want to understand a rapidly
           changing world.
         </p>

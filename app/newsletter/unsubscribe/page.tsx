@@ -1,4 +1,4 @@
-﻿import { isUnsubscribeTokenFormat } from "../../../lib/unsubscribe-token";
+import { isUnsubscribeTokenFormat } from "../../../lib/unsubscribe-token";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -15,7 +15,7 @@ import SiteHeader from "../../../components/public/SiteHeader";
 import UnsubscribeForm from "../../../components/public/UnsubscribeForm";
 
 export const metadata: Metadata = {
-  title: "Unsubscribe | Orvexa",
+  title: "Unsubscribe | Kloptic",
 
   robots: {
     index: false,
@@ -46,7 +46,7 @@ export default async function UnsubscribePage({
   const validToken = isUnsubscribeTokenFormat(token);
 
   return (
-    <main className="orvexa-public">
+    <main className="kloptic-public">
 
       <SiteHeader settings={settings} />
 

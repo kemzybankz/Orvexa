@@ -1,4 +1,4 @@
-﻿import { absoluteUrl, getRobots } from "../../../lib/seo";
+import { absoluteUrl, getRobots } from "../../../lib/seo";
 import ArticleStructuredData from "../../../components/public/ArticleStructuredData";
 import SiteHeader from "../../../components/public/SiteHeader";
 /* eslint-disable @next/next/no-img-element */
@@ -55,7 +55,7 @@ export async function generateMetadata({
     getPublicSettings(),
   ]);
 
-  const siteName = settings.site_name || "Orvexa";
+  const siteName = settings.site_name || "Kloptic";
 
   if (!article) {
     return {
@@ -108,7 +108,7 @@ export async function generateMetadata({
       authors: [
         article.author ||
           settings.default_author ||
-          "Orvexa Editorial",
+          "Kloptic Editorial",
       ],
     },
 
@@ -169,12 +169,12 @@ export default async function ArticlePage({
     notFound();
   }
 
-  const siteName = settings.site_name || "Orvexa";
+  const siteName = settings.site_name || "Kloptic";
 
   const author =
     article.author ||
     settings.default_author ||
-    "Orvexa Editorial";
+    "Kloptic Editorial";
 
   // ARTICLE READING TIME
 
@@ -218,7 +218,7 @@ export default async function ArticlePage({
   }
 
   return (
-    <main className="orvexa-public orvexa-article-page">
+    <main className="kloptic-public kloptic-article-page">
 
       {/* AUTOMATIC ARTICLE VIEW TRACKING */}
 
@@ -332,7 +332,7 @@ export default async function ArticlePage({
         {/* FORMATTED ARTICLE CONTENT */}
 
         <div
-          className="orvexa-article-content text-[17px] leading-[1.9] text-slate-700 break-words"
+          className="kloptic-article-content text-[17px] leading-[1.9] text-slate-700 break-words"
           dangerouslySetInnerHTML={{
             __html: formattedContent,
           }}

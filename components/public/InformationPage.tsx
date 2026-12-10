@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import type { ReactNode } from "react";
 
 import {
@@ -51,7 +51,7 @@ export default function InformationPage({
         <div className="info-container info-navigation">
 
           <Link href="/" className="info-brand">
-            ORVEXA<span>.</span>
+            KLOPTIC<span>.</span>
             <small>KNOW MORE. SEE FURTHER.</small>
           </Link>
 
@@ -75,7 +75,7 @@ export default function InformationPage({
 
           <div className="info-eyebrow">
             <span />
-            THE ORVEXA JOURNAL
+            THE KLOPTIC JOURNAL
           </div>
 
           <h1>{title}</h1>
@@ -97,7 +97,7 @@ export default function InformationPage({
           <div className="info-sidebar-card">
 
             <span className="info-small-label">
-              EXPLORE ORVEXA
+              EXPLORE KLOPTIC
             </span>
 
             <h3>Information</h3>
@@ -130,7 +130,7 @@ export default function InformationPage({
 
           <div className="info-editorial-card">
 
-            <span>THE ORVEXA PHILOSOPHY</span>
+            <span>THE KLOPTIC PHILOSOPHY</span>
 
             <h3>
               Knowledge changes perspective.
@@ -157,7 +157,7 @@ export default function InformationPage({
         <div className="info-container">
 
           <Link href="/" className="info-brand">
-            ORVEXA<span>.</span>
+            KLOPTIC<span>.</span>
           </Link>
 
           <p>Stay curious. Stay informed.</p>
@@ -173,7 +173,7 @@ export default function InformationPage({
           </nav>
 
           <small>
-            © 2026 Orvexa.
+            © 2026 Kloptic.
             All rights reserved.
           </small>
 

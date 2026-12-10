@@ -52,9 +52,9 @@ begin
  select string_agg('<h2>'||public.orvexa_escape_html(a.title)||'</h2><p>'||public.orvexa_escape_html(a.excerpt)||'</p><p><a href="'||p_site_url||'/articles/'||a.slug||'">Read the article</a></p>','' order by a.published_at desc) into digest_html
  from (select title,excerpt,slug,published_at from public.articles where status='published' and published_at > now()-interval '7 days' and published_at <= now() and slug ~ '^[a-z0-9-]+$' order by published_at desc limit 8) a;
  if digest_html is null then return false; end if;
- label := 'Orvexa Weekly — '||to_char(local_day,'DD Mon YYYY');
+ label := 'Kloptic Weekly — '||to_char(local_day,'DD Mon YYYY');
  insert into public.newsletter_campaigns(title,subject,preview_text,content,status,digest_key)
- values(label,label,'Explore this week’s latest stories.','<p>Here are the latest articles from Orvexa. Know more. See further.</p>'||digest_html,'draft',week_key);
+ values(label,label,'Explore this week’s latest stories.','<p>Here are the latest articles from Kloptic. Know more. See further.</p>'||digest_html,'draft',week_key);
  return true;
 end; $$;
 revoke all on function public.orvexa_create_weekly_digest(text) from public,anon,authenticated;
