@@ -1,9 +1,34 @@
 ﻿import type { Metadata } from "next";
 
 export function getSiteUrl() {
-  return (
-    process.env.SITE_URL || "http://localhost:3000"
-  ).replace(/\/+$/, "");
+  const candidates = [
+    process.env.SITE_URL,
+    process.env.URL,
+    process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : undefined,
+  ];
+
+  for (const candidate of candidates) {
+    if (!candidate) continue;
+
+    try {
+      const url = new URL(candidate.trim());
+
+      if (
+        url.protocol === "https:" ||
+        url.protocol === "http:"
+      ) {
+        return url.origin;
+      }
+    } catch {
+      continue;
+    }
+  }
+
+  return process.env.NODE_ENV === "production"
+    ? "https://klopticmedia.netlify.app"
+    : "http://localhost:3000";
 }
 
 export function absoluteUrl(path = "/") {
