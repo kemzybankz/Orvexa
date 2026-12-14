@@ -42,6 +42,10 @@ export async function generateMetadata(): Promise<Metadata> {
     creator: siteName,
     publisher: siteName,
 
+    other: {
+      "google-adsense-account": "ca-pub-5538597986839023",
+    },
+
     icons: {
       icon: [
         {
