@@ -1,0 +1,7 @@
+# Bulk article management
+
+Merge the three code files into the existing Orvexa project (replace app/admin/articles/page.tsx). No new dependencies, SQL migration, secrets or environment variables are required for the immediate bulk actions. The API uses the existing authenticated Supabase client, admin UID check and RLS. Article IDs are expected to be UUIDs.
+
+Run `npm run build` locally before committing. Verify authenticated actions on disposable drafts and unauthorized POST requests (expect 403). Test mixed selection, inactive categories, duplicate requests and pagination. Bulk selection is limited to the visible page (10 articles). The server caps requests at 50 IDs. Existing filters, single-article controls and design remain intact. Bulk delete only affects drafts and requires typing DELETE. Publication and unpublication follow the existing status/published_at convention. Changed and skipped counts are returned. Categories are checked for active status before update; a simultaneous category change by another admin is not transactionally locked.
+
+Scheduled publishing is intentionally not included: it needs a database migration, a protected scheduler, and a review of public article queries and the existing publication workflow. No live database or deployment testing was performed. TS/TSX syntax was checked using TypeScript transpileModule; this is not a full type check or production build.
