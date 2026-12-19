@@ -6,6 +6,7 @@ import InformationPage, {
 } from "../../components/public/InformationPage";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/privacy" },
   title: "Privacy Policy | Kloptic",
   description:
     "Learn how Kloptic collects, uses, protects and manages personal information.",

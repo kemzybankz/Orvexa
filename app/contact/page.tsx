@@ -15,6 +15,7 @@ import InformationPage, {
 } from "../../components/public/InformationPage";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/contact" },
   title: "Contact Us | Kloptic",
   description:
     "Contact Kloptic for editorial enquiries, corrections, advertising, partnerships and general feedback.",

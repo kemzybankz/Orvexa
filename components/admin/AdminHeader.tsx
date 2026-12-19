@@ -21,6 +21,7 @@ const pageNames: Record<string, string> = {
   "/admin/media": "Media library",
   "/admin/categories": "Categories",
   "/admin/analytics": "Analytics",
+  "/admin/seo": "SEO Centre",
   "/admin/settings": "Settings",
 };
 

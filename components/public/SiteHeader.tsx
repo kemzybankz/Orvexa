@@ -40,7 +40,7 @@ const navigation = [
   },
   {
     label: "About",
-    href: "/#about",
+    href: "/about",
   },
 ];
 

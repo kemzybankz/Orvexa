@@ -1,3 +1,4 @@
+import { publicAsset } from "./public-assets";
 import "server-only";
 
 import { cache } from "react";
@@ -16,7 +17,7 @@ export const getPublicSettings = cache(
 
       const settings = await getSiteSettings(supabase);
 
-      return settings;
+      return { ...settings, logo_url: publicAsset(settings.logo_url), favicon_url: publicAsset(settings.favicon_url) };
 
     } catch (error) {
       console.error(

@@ -1,3 +1,4 @@
+import { publicAsset } from "../../lib/public-assets";
 import { absoluteUrl } from "../../lib/seo";
 
 type Props = {
@@ -37,7 +38,7 @@ export default function ArticleStructuredData({
       "@id": url,
     },
     image: article.cover_image
-      ? [absoluteUrl(article.cover_image)]
+      ? [absoluteUrl(publicAsset(article.cover_image))]
       : undefined,
     datePublished:
       article.published_at ||
@@ -56,6 +57,7 @@ export default function ArticleStructuredData({
           ? "Organization"
           : "Person",
       name: author,
+      ...(author === "Kloptic Editorial" ? { url: absoluteUrl("/editorial-policy") } : {}),
     },
     publisher: {
       "@type": "Organization",

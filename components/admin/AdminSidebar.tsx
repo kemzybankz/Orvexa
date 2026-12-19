@@ -86,6 +86,12 @@ const management = [
     enabled: true,
   },
   {
+    label: "SEO Centre",
+    href: "/admin/seo",
+    icon: ChartNoAxesColumn,
+    enabled: true,
+  },
+  {
     label: "Settings",
     href: "/admin/settings",
     icon: Settings,

@@ -1,3 +1,4 @@
+import { publicAsset } from "../../lib/public-assets";
 /* eslint-disable @next/next/no-img-element */
 
 import Link from "next/link";
@@ -347,7 +348,7 @@ export default async function SearchPage({
                 {article.cover_image ? (
 
                   <img
-                    src={article.cover_image}
+                    src={publicAsset(article.cover_image) || undefined}
                     alt={article.title}
                     loading="lazy"
                   />
@@ -519,18 +520,14 @@ export default async function SearchPage({
 
             <strong>Information</strong>
 
-            <Link href="/#about">
+            <Link href="/about">
               About us
             </Link>
 
-            {settings.contact_email && (
+            <Link href="/contact">Contact</Link>
+            <Link href="/terms">Terms and Conditions</Link>
 
-              <a href={`mailto:${settings.contact_email}`}>
-                Contact
-              </a>
-
-            )}
-
+            <Link href="/editorial-policy">Editorial policy</Link>
             <Link href="/privacy">
               Privacy policy
             </Link>

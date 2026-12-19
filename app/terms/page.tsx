@@ -6,6 +6,7 @@ import InformationPage, {
 } from "../../components/public/InformationPage";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/terms" },
   title: "Terms and Conditions | Kloptic",
   description:
     "Read the terms governing access to and use of the Kloptic website and its content.",

@@ -38,6 +38,12 @@ export async function generateMetadata(): Promise<Metadata> {
     title,
     description,
 
+    alternates: {
+      types: {
+        "application/rss+xml": "/rss.xml",
+      },
+    },
+
     applicationName: siteName,
     creator: siteName,
     publisher: siteName,

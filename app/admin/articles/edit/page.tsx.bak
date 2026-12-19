@@ -1,0 +1,429 @@
+import Link from "next/link";
+import { redirect, notFound } from "next/navigation";
+import { revalidatePath } from "next/cache";
+import { createClient } from "../../../../lib/supabase/server";
+
+const categories = [
+  "Technology",
+  "Artificial Intelligence",
+  "Digital Safety",
+  "Business",
+  "Digital Life",
+  "Innovation",
+];
+
+type Props = {
+  searchParams: Promise<{
+    id?: string;
+    error?: string;
+  }>;
+};
+
+export default async function EditArticle({
+  searchParams,
+}: Props) {
+  const { id, error: saveError } = await searchParams;
+
+  const supabase = await createClient();
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user || user.id !== process.env.NEXT_PUBLIC_ADMIN_UID) {
+    redirect("/admin/login");
+  }
+
+  if (!id) {
+    redirect("/admin/articles");
+  }
+
+  const { data: article, error } = await supabase
+    .from("articles")
+    .select("*")
+    .eq("id", id)
+    .maybeSingle();
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  if (!article) {
+    notFound();
+  }
+
+  async function updateArticle(formData: FormData) {
+    "use server";
+
+    const supabase = await createClient();
+
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+
+    if (!user || user.id !== process.env.NEXT_PUBLIC_ADMIN_UID) {
+      redirect("/admin/login");
+    }
+
+    const articleId = String(formData.get("id"));
+    const title = String(formData.get("title") || "").trim();
+    const content = String(formData.get("content") || "").trim();
+
+    const slug = String(formData.get("slug") || "")
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+
+    const status = String(formData.get("status"));
+    const category = String(formData.get("category"));
+
+    if (
+      !title ||
+      !slug ||
+      !content ||
+      !["draft", "published"].includes(status) ||
+      !categories.includes(category)
+    ) {
+      redirect(
+        `/admin/articles/edit?id=${articleId}&error=Please complete all required fields`
+      );
+    }
+
+    const { data: existing, error: existingError } =
+      await supabase
+        .from("articles")
+        .select("published_at")
+        .eq("id", articleId)
+        .single();
+
+    if (existingError) {
+      throw new Error(existingError.message);
+    }
+
+    const { error } = await supabase
+      .from("articles")
+      .update({
+        title,
+        slug,
+        content,
+        category,
+        excerpt: String(formData.get("excerpt") || ""),
+        author: String(formData.get("author") || "Orvexa Editorial"),
+        cover_image: String(formData.get("cover_image") || "") || null,
+        featured: formData.get("featured") === "on",
+        meta_title: String(formData.get("meta_title") || "") || title,
+        meta_description: String(formData.get("meta_description") || ""),
+        status,
+        updated_at: new Date().toISOString(),
+        published_at:
+          status === "published"
+            ? existing.published_at || new Date().toISOString()
+            : null,
+      })
+      .eq("id", articleId);
+
+    if (error) {
+      redirect(
+        `/admin/articles/edit?id=${articleId}&error=${encodeURIComponent(error.message)}`
+      );
+    }
+
+    revalidatePath("/");
+    revalidatePath("/admin");
+    revalidatePath("/admin/articles");
+    revalidatePath("/admin/drafts");
+    revalidatePath("/articles/[slug]", "page");
+
+    redirect("/admin/articles");
+  }
+
+  const inputStyle =
+    "w-full bg-[#0b1322] border border-slate-700 rounded-lg p-[14px] text-white outline-none focus:border-[#d5ad65]";
+
+  const panelStyle =
+    "bg-[#101a2c] border border-slate-800 rounded-xl p-[24px]";
+
+  return (
+    <main className="min-h-screen bg-[#080f1e] text-white p-[24px] md:p-[40px]">
+
+      <div className="max-w-7xl mx-auto">
+
+        <Link
+          href="/admin/articles"
+          className="text-[#d5ad65]"
+        >
+          ← Back to all articles
+        </Link>
+
+        <header className="my-[32px]">
+
+          <p className="text-xs tracking-widest text-[#d5ad65]">
+            ORVEXA EDITORIAL WORKSPACE
+          </p>
+
+          <h1 className="text-3xl font-bold mt-[12px]">
+            Edit article
+          </h1>
+
+          <p className="text-slate-400 mt-[10px]">
+            Update your content and publishing preferences.
+          </p>
+
+        </header>
+
+        {saveError && (
+          <div className="bg-red-500/10 border border-red-500/40 text-red-400 rounded-lg p-[16px] mb-[24px]">
+            {saveError}
+          </div>
+        )}
+
+        <form
+          action={updateArticle}
+          className="grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-[24px]"
+        >
+
+          <input
+            type="hidden"
+            name="id"
+            value={article.id}
+          />
+
+          {/* ARTICLE CONTENT */}
+
+          <div className="flex flex-col gap-[24px]">
+
+            <section className={panelStyle}>
+
+              <h2 className="text-xl font-bold mb-[24px]">
+                Article content
+              </h2>
+
+              <div className="flex flex-col gap-[20px]">
+
+                <div>
+                  <label className="block mb-[8px]">
+                    Article title
+                  </label>
+
+                  <input
+                    name="title"
+                    defaultValue={article.title}
+                    className={inputStyle}
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label className="block mb-[8px]">
+                    URL slug
+                  </label>
+
+                  <input
+                    name="slug"
+                    defaultValue={article.slug}
+                    className={inputStyle}
+                    required
+                  />
+
+                  <p className="text-xs text-slate-500 mt-[8px]">
+                    Changing the slug changes the article URL.
+                  </p>
+                </div>
+
+                <div>
+                  <label className="block mb-[8px]">
+                    Short description
+                  </label>
+
+                  <textarea
+                    name="excerpt"
+                    defaultValue={article.excerpt || ""}
+                    rows={4}
+                    className={inputStyle}
+                  />
+                </div>
+
+                <div>
+                  <label className="block mb-[8px]">
+                    Article content
+                  </label>
+
+                  <textarea
+                    name="content"
+                    defaultValue={article.content}
+                    rows={20}
+                    className={inputStyle}
+                    required
+                  />
+                </div>
+
+              </div>
+
+            </section>
+
+            {/* SEO SETTINGS */}
+
+            <section className={panelStyle}>
+
+              <h2 className="text-xl font-bold mb-[24px]">
+                Search engine optimisation
+              </h2>
+
+              <div className="flex flex-col gap-[20px]">
+
+                <div>
+                  <label className="block mb-[8px]">
+                    Meta title
+                  </label>
+
+                  <input
+                    name="meta_title"
+                    defaultValue={article.meta_title || ""}
+                    className={inputStyle}
+                  />
+                </div>
+
+                <div>
+                  <label className="block mb-[8px]">
+                    Meta description
+                  </label>
+
+                  <textarea
+                    name="meta_description"
+                    defaultValue={article.meta_description || ""}
+                    rows={4}
+                    className={inputStyle}
+                  />
+                </div>
+
+              </div>
+
+            </section>
+
+          </div>
+
+          {/* PUBLISHING PANEL */}
+
+          <aside className="flex flex-col gap-[24px]">
+
+            <section className={panelStyle}>
+
+              <h2 className="text-xl font-bold mb-[24px]">
+                Publishing
+              </h2>
+
+              <div className="flex flex-col gap-[20px]">
+
+                <div>
+                  <label className="block mb-[8px]">
+                    Category
+                  </label>
+
+                  <select
+                    name="category"
+                    defaultValue={article.category}
+                    className={inputStyle}
+                  >
+                    {categories.map((category) => (
+                      <option key={category} value={category}>
+                        {category}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block mb-[8px]">
+                    Author
+                  </label>
+
+                  <input
+                    name="author"
+                    defaultValue={article.author || "Orvexa Editorial"}
+                    className={inputStyle}
+                  />
+                </div>
+
+                <div>
+                  <label className="block mb-[8px]">
+                    Publication status
+                  </label>
+
+                  <select
+                    name="status"
+                    defaultValue={article.status}
+                    className={inputStyle}
+                  >
+                    <option value="draft">Draft</option>
+                    <option value="published">Published</option>
+                  </select>
+                </div>
+
+                <label className="flex items-center gap-[10px]">
+
+                  <input
+                    type="checkbox"
+                    name="featured"
+                    defaultChecked={article.featured}
+                    className="accent-[#d5ad65]"
+                  />
+
+                  Featured article
+
+                </label>
+
+                <button
+                  type="submit"
+                  className="bg-[#d5ad65] hover:bg-[#e5bf7b] text-[#080f1e] rounded-lg p-[14px] font-bold"
+                >
+                  Save changes
+                </button>
+
+                <Link
+                  href="/admin/articles"
+                  className="text-center border border-slate-700 rounded-lg p-[14px] text-slate-400"
+                >
+                  Cancel
+                </Link>
+
+              </div>
+
+            </section>
+
+            {/* COVER IMAGE */}
+
+            <section className={panelStyle}>
+
+              <h2 className="text-xl font-bold mb-[20px]">
+                Cover image
+              </h2>
+
+              <input
+                type="url"
+                name="cover_image"
+                defaultValue={article.cover_image || ""}
+                placeholder="https://example.com/image.jpg"
+                className={inputStyle}
+              />
+
+              {article.cover_image && (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img
+                  src={article.cover_image}
+                  alt={article.title}
+                  className="w-full h-[200px] object-cover rounded-lg mt-[20px]"
+                />
+              )}
+
+            </section>
+
+          </aside>
+
+        </form>
+
+      </div>
+
+    </main>
+  );
+}

@@ -15,7 +15,11 @@ import {
 
 import { createClient } from "../../../lib/supabase/server";
 
-export default async function DraftsPage() {
+export default async function DraftsPage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
+  const params = await searchParams;
+  const parsed = Number(params.page || 1);
+  const page = Number.isSafeInteger(parsed) && parsed > 0 && parsed <= 100000 ? parsed : 1;
+  const pageSize = 24;
   const supabase = await createClient();
 
   const {
@@ -34,7 +38,10 @@ export default async function DraftsPage() {
     .select("*", { count: "exact" })
     .eq("status", "draft")
     .order("updated_at", { ascending: false })
-    .limit(100);
+    .order("id", { ascending: false })
+    .range((page - 1) * pageSize, page * pageSize - 1);
+  const totalPages = Math.max(1, Math.ceil((count || 0) / pageSize));
+  if (!error && page > totalPages) redirect(`/admin/drafts?page=${totalPages}`);
 
   return (
     <main className="min-h-screen text-white">
@@ -288,6 +295,13 @@ export default async function DraftsPage() {
 
         </div>
 
+        {!error && totalPages > 1 && (
+          <nav className="flex items-center justify-center gap-6 py-8" aria-label="Draft pagination">
+            {page > 1 && <Link href={`/admin/drafts?page=${page - 1}`}>Previous</Link>}
+            <span>Page {page} of {totalPages}</span>
+            {page < totalPages && <Link href={`/admin/drafts?page=${page + 1}`}>Next</Link>}
+          </nav>
+        )}
         {/* FOOTER */}
 
         <footer className="flex flex-wrap justify-between gap-[12px] py-[30px] text-[11px] text-slate-500">

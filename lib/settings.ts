@@ -41,8 +41,8 @@ export const defaultSettings: SiteSettings = {
 
   contact_email: "",
 
-  logo_url: "https://orvexa-umber.vercel.app/brand/kloptic-logo.webp",
-  favicon_url: "https://orvexa-umber.vercel.app/brand/kloptic-icon.png",
+  logo_url: "/brand/kloptic-logo.webp",
+  favicon_url: "/brand/kloptic-icon.png",
 
   facebook_url: "",
   instagram_url: "",

@@ -1,0 +1,417 @@
+"use client";
+
+import RichTextEditor from "../../../../components/admin/RichTextEditor";
+import { useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { createClient } from "../../../../lib/supabase/client";
+
+const categories = [
+  "Technology",
+  "Artificial Intelligence",
+  "Digital Safety",
+  "Business",
+  "Digital Life",
+  "Innovation",
+];
+
+export default function NewArticle() {
+  const router = useRouter();
+
+  const [title, setTitle] = useState("");
+  const [slug, setSlug] = useState("");
+  const [excerpt, setExcerpt] = useState("");
+  const [content, setContent] = useState("");
+  const [category, setCategory] = useState("Technology");
+  const [author, setAuthor] = useState("Orvexa Editorial");
+  const [coverImage, setCoverImage] = useState("");
+  const [featured, setFeatured] = useState(false);
+  const [metaTitle, setMetaTitle] = useState("");
+  const [metaDescription, setMetaDescription] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  function generateSlug(value: string) {
+    return value
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+  }
+
+  async function saveArticle(status: "draft" | "published") {
+    setError("");
+
+    const finalSlug = generateSlug(slug);
+
+    if (!title.trim() || !content.trim() || !finalSlug) {
+      setError("Please enter a title, slug and article content.");
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      const supabase = createClient();
+
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+
+      if (!user || user.id !== process.env.NEXT_PUBLIC_ADMIN_UID) {
+        router.replace("/admin/login");
+        return;
+      }
+
+      const { error } = await supabase.from("articles").insert({
+        title: title.trim(),
+        slug: finalSlug,
+        excerpt,
+        content,
+        category,
+        author,
+        cover_image: coverImage || null,
+        featured,
+        meta_title: metaTitle || title,
+        meta_description: metaDescription || excerpt,
+        status,
+        published_at:
+          status === "published"
+            ? new Date().toISOString()
+            : null,
+      });
+
+      if (error) {
+        setError(error.message);
+        return;
+      }
+
+      router.push("/admin/articles");
+      router.refresh();
+
+    } catch {
+      setError("Unable to save article. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  const inputStyle =
+    "w-full bg-[#0b1322] border border-slate-700 rounded-lg p-[14px] text-white outline-none focus:border-[#d5ad65]";
+
+  const panelStyle =
+    "bg-[#101a2c] border border-slate-800 rounded-xl p-[24px]";
+
+  return (
+    <main className="min-h-screen bg-[#080f1e] text-white p-6 md:p-10">
+
+      <div className="max-w-7xl mx-auto">
+
+        <Link href="/admin" className="text-[#d5ad65]">
+          ← Back to dashboard
+        </Link>
+
+        <header className="my-8">
+
+          <p className="text-xs tracking-widest text-[#d5ad65]">
+            ORVEXA EDITORIAL WORKSPACE
+          </p>
+
+          <h1 className="text-3xl font-bold mt-3">
+            Write a new article
+          </h1>
+
+          <p className="text-slate-400 mt-2.5">
+            Create, optimise and publish your next story.
+          </p>
+
+        </header>
+
+        {error && (
+          <div className="bg-red-500/10 border border-red-500/40 text-red-400 p-4 rounded-lg mb-6">
+            {error}
+          </div>
+        )}
+
+        <div className="grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-6">
+
+          {/* ARTICLE CONTENT */}
+
+          <div className="flex flex-col gap-6 min-w-0">
+
+            <section className={panelStyle}>
+
+              <h2 className="text-xl font-semibold mb-6">
+                Article content
+              </h2>
+
+              <div className="flex flex-col gap-5">
+
+                {/* ARTICLE TITLE */}
+
+                <div>
+
+                  <label className="block mb-2">
+                    Article title
+                  </label>
+
+                  <input
+                    value={title}
+                    onChange={(e) => {
+                      setTitle(e.target.value);
+                      setSlug(generateSlug(e.target.value));
+                    }}
+                    placeholder="Enter your article title..."
+                    className={inputStyle}
+                  />
+
+                </div>
+
+                {/* ARTICLE SLUG */}
+
+                <div>
+
+                  <label className="block mb-2">
+                    URL slug
+                  </label>
+
+                  <input
+                    value={slug}
+                    onChange={(e) => setSlug(e.target.value)}
+                    placeholder="your-article-title"
+                    className={inputStyle}
+                  />
+
+                  <p className="text-xs text-slate-400 mt-2 break-all">
+                    Article path: /articles/
+                    {generateSlug(slug) || "your-article-title"}
+                  </p>
+
+                </div>
+
+                {/* SHORT DESCRIPTION */}
+
+                <div>
+
+                  <label className="block mb-2">
+                    Short description
+                  </label>
+
+                  <textarea
+                    value={excerpt}
+                    onChange={(e) => setExcerpt(e.target.value)}
+                    rows={4}
+                    placeholder="Write a short description of your article..."
+                    className={inputStyle}
+                  />
+
+                  <p className="text-xs text-slate-400 mt-2">
+                    This description will appear on article cards.
+                  </p>
+
+                </div>
+
+                {/* PROFESSIONAL RICH TEXT EDITOR */}
+
+                <div>
+
+                  <label className="block mb-2">
+                    Article content
+                  </label>
+
+                  <RichTextEditor
+                    content={content}
+                    onChange={setContent}
+                  />
+
+                </div>
+
+              </div>
+
+            </section>
+
+            {/* SEO SETTINGS */}
+
+            <section className={panelStyle}>
+
+              <h2 className="text-xl font-semibold mb-6">
+                Search engine optimisation
+              </h2>
+
+              <div className="flex flex-col gap-5">
+
+                <div>
+
+                  <label className="block mb-2">
+                    Meta title
+                  </label>
+
+                  <input
+                    value={metaTitle}
+                    onChange={(e) => setMetaTitle(e.target.value)}
+                    placeholder="Search engine headline"
+                    className={inputStyle}
+                  />
+
+                </div>
+
+                <div>
+
+                  <label className="block mb-2">
+                    Meta description
+                  </label>
+
+                  <textarea
+                    value={metaDescription}
+                    onChange={(e) =>
+                      setMetaDescription(e.target.value)
+                    }
+                    rows={4}
+                    placeholder="Describe your article for Google..."
+                    className={inputStyle}
+                  />
+
+                </div>
+
+              </div>
+
+            </section>
+
+          </div>
+
+          {/* PUBLISHING PANEL */}
+
+          <aside className="flex flex-col gap-6 min-w-0">
+
+            <section className={panelStyle}>
+
+              <h2 className="text-xl font-semibold mb-6">
+                Publishing
+              </h2>
+
+              <div className="flex flex-col gap-5">
+
+                {/* CATEGORY */}
+
+                <div>
+
+                  <label className="block mb-2">
+                    Category
+                  </label>
+
+                  <select
+                    value={category}
+                    onChange={(e) => setCategory(e.target.value)}
+                    className={inputStyle}
+                  >
+                    {categories.map((item) => (
+                      <option key={item} value={item}>
+                        {item}
+                      </option>
+                    ))}
+                  </select>
+
+                </div>
+
+                {/* AUTHOR */}
+
+                <div>
+
+                  <label className="block mb-2">
+                    Author
+                  </label>
+
+                  <input
+                    value={author}
+                    onChange={(e) => setAuthor(e.target.value)}
+                    className={inputStyle}
+                  />
+
+                </div>
+
+                {/* FEATURED ARTICLE */}
+
+                <label className="flex items-center gap-2.5">
+
+                  <input
+                    type="checkbox"
+                    checked={featured}
+                    onChange={(e) => setFeatured(e.target.checked)}
+                    className="accent-[#d5ad65]"
+                  />
+
+                  Featured article
+
+                </label>
+
+                {/* SAVE DRAFT */}
+
+                <button
+                  type="button"
+                  disabled={loading}
+                  onClick={() => saveArticle("draft")}
+                  className="border border-[#d5ad65] text-[#d5ad65] rounded-lg p-3.5 font-semibold disabled:opacity-50"
+                >
+                  {loading ? "Saving..." : "Save draft"}
+                </button>
+
+                {/* PUBLISH ARTICLE */}
+
+                <button
+                  type="button"
+                  disabled={loading}
+                  onClick={() => saveArticle("published")}
+                  className="bg-[#d5ad65] hover:bg-[#e5bf7b] text-[#080f1e] rounded-lg p-3.5 font-bold disabled:opacity-50"
+                >
+                  {loading ? "Saving..." : "Publish article"}
+                </button>
+
+              </div>
+
+            </section>
+
+            {/* COVER IMAGE */}
+
+            <section className={panelStyle}>
+
+              <h2 className="text-xl font-semibold mb-5">
+                Cover image
+              </h2>
+
+              <input
+                type="url"
+                value={coverImage}
+                onChange={(e) => setCoverImage(e.target.value)}
+                placeholder="https://example.com/image.jpg"
+                className={inputStyle}
+              />
+
+              <p className="text-xs text-slate-400 mt-3">
+                Paste the URL of your article cover image.
+              </p>
+
+              {coverImage.startsWith("https://") && (
+                <div className="mt-5">
+
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+
+                  <img
+                    src={coverImage}
+                    alt="Cover image preview"
+                    className="w-full h-[200px] object-cover rounded-lg"
+                  />
+
+                </div>
+              )}
+
+            </section>
+
+          </aside>
+
+        </div>
+
+      </div>
+
+    </main>
+  );
+}

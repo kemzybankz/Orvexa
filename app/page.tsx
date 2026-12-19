@@ -1,4 +1,7 @@
+import { publicAsset } from "../lib/public-assets";
 import { absoluteUrl, getRobots } from "../lib/seo";
+import Advertisement from "../components/public/Advertisement";
+import { redirect, notFound } from "next/navigation";
 import NewsletterSection from "../components/public/NewsletterSection";
 /* eslint-disable @next/next/no-img-element */
 
@@ -46,24 +49,6 @@ function formatDate(date: string) {
   });
 }
 
-// ADVERTISEMENT PLACEHOLDER
-
-function AdSpace({ label }: { label: string }) {
-  return (
-    <div className="ad-space">
-
-      <span>ADVERTISEMENT</span>
-
-      <strong>{label}</strong>
-
-      <small>
-        Advertising space reserved for our partners
-      </small>
-
-    </div>
-  );
-}
-
 // HOMEPAGE PROPS
 
 type HomeProps = {
@@ -75,17 +60,20 @@ type HomeProps = {
 
 // DYNAMIC SEO METADATA
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({ searchParams }: HomeProps): Promise<Metadata> {
+  const params = await searchParams;
+  const page = Number(params.page || 1);
+  const path = Number.isSafeInteger(page) && page > 1 ? "/?page=" + page : "/";
   const settings = await getPublicSettings();
 
   return {
     alternates: {
-      canonical: absoluteUrl("/"),
+      canonical: absoluteUrl(path),
     },
 
     robots: getRobots(),
 
-    title: settings.meta_title || settings.site_name,
+    title: page > 1 ? `Latest articles – Page ${page} | Kloptic` : settings.meta_title || settings.site_name,
 
     description:
       settings.meta_description ||
@@ -171,7 +159,13 @@ export default async function Home({
     (item) => item.name === requestedCategory
   );
 
-  const category = selectedCategory?.name || "";
+  if (selectedCategory) {
+    redirect(`/category/${encodeURIComponent(selectedCategory.slug)}${requestedPage > 1 ? "?page=" + requestedPage : ""}`);
+  }
+  if (params.category && !categoryError) notFound();
+  if (params.page && (!/^[1-9]\d*$/.test(params.page) || !Number.isSafeInteger(Number(params.page)))) notFound();
+  if (params.page === "1") redirect("/");
+  const category = "";
 
   // REUSABLE ARTICLE DATABASE QUERY
 
@@ -236,10 +230,8 @@ export default async function Home({
 
   // PREVENT INVALID PAGE NUMBERS
 
-  const currentPage = Math.min(
-    requestedPage,
-    totalPages
-  );
+  if (!countResult.error && requestedPage > totalPages) notFound();
+  const currentPage = Math.min(requestedPage, totalPages);
 
   // CALCULATE DATABASE RANGE
 
@@ -385,9 +377,7 @@ export default async function Home({
 
           <Link
             key={item.id}
-            href={`/?category=${encodeURIComponent(
-              item.name
-            )}#latest`}
+            href={`/category/${encodeURIComponent(item.slug)}`}
             aria-current={
               category === item.name
                 ? "page"
@@ -474,7 +464,7 @@ export default async function Home({
                 {article.cover_image ? (
 
                   <img
-                    src={article.cover_image}
+                    src={publicAsset(article.cover_image) || undefined}
                     alt={article.title}
                   />
 
@@ -576,11 +566,7 @@ export default async function Home({
 
       {/* BANNER ADVERTISEMENT */}
 
-      <section className="section advertisement-section">
-
-        <AdSpace label="728 × 90 Banner Advertisement" />
-
-      </section>
+      <Advertisement placement="home-banner" className="section" />
 
       {/* LATEST ARTICLES */}
 
@@ -607,8 +593,7 @@ export default async function Home({
 
             <p>
 
-              {selectedCategory?.description ||
-                "Fresh perspectives, useful knowledge and new discoveries."}
+              Fresh perspectives, useful knowledge and new discoveries.
 
             </p>
 
@@ -706,7 +691,7 @@ export default async function Home({
                   {article.cover_image ? (
 
                     <img
-                      src={article.cover_image}
+                      src={publicAsset(article.cover_image) || undefined}
                       alt={article.title}
                       loading="lazy"
                     />
@@ -788,7 +773,7 @@ export default async function Home({
 
           <aside className="sidebar">
 
-            <AdSpace label="Sidebar Advertisement" />
+            <Advertisement placement="sidebar" />
 
             <div className="sidebar-card">
 
@@ -911,6 +896,7 @@ export default async function Home({
 
             <Link href="/contact">Contact</Link>
 
+            <Link href="/editorial-policy">Editorial policy</Link>
             <Link href="/privacy">
 
               Privacy policy

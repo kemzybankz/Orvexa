@@ -12,6 +12,7 @@ import InformationPage, {
 } from "../../components/public/InformationPage";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
   title: "About Us | Kloptic",
   description:
     "Discover Kloptic, our mission, editorial values and commitment to meaningful digital journalism.",

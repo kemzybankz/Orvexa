@@ -1,3 +1,7 @@
+import { publicAsset } from "../../../lib/public-assets";
+import Advertisement from "../../../components/public/Advertisement";
+import ArticleBreadcrumb from "../../../components/public/ArticleBreadcrumb";
+import { categories } from "../../../lib/categories";
 import { absoluteUrl, getRobots } from "../../../lib/seo";
 import ArticleStructuredData from "../../../components/public/ArticleStructuredData";
 import SiteHeader from "../../../components/public/SiteHeader";
@@ -96,7 +100,7 @@ export async function generateMetadata({
       url: absoluteUrl(`/articles/${encodeURIComponent(article.slug)}`),
 
       images: article.cover_image
-        ? [article.cover_image]
+        ? [publicAsset(article.cover_image)]
         : [],
 
       publishedTime:
@@ -121,34 +125,10 @@ export async function generateMetadata({
       description,
 
       images: article.cover_image
-        ? [article.cover_image]
+        ? [publicAsset(article.cover_image)]
         : [],
     },
   };
-}
-
-// REUSABLE ADVERTISEMENT PLACEHOLDER
-
-function AdSpace({
-  label,
-  className = "",
-}: {
-  label: string;
-  className?: string;
-}) {
-  return (
-    <div className={`ad-space ${className}`}>
-
-      <span>ADVERTISEMENT</span>
-
-      <strong>{label}</strong>
-
-      <small>
-        Advertising space reserved for our partners
-      </small>
-
-    </div>
-  );
 }
 
 // ARTICLE PAGE
@@ -237,22 +217,28 @@ export default async function ArticlePage({
 
       <article className="max-w-[900px] mx-auto px-[24px] py-[60px]">
 
-        <Link
-          href="/"
-          className="text-sm text-[#c39a61]"
-        >
-          ← Back to stories
-        </Link>
+        <ArticleBreadcrumb
+          category={article.category}
+          title={article.title}
+          slug={article.slug}
+        />
 
         <div className="mt-[30px]">
 
           {/* ARTICLE CATEGORY */}
 
-          <span className="eyebrow">
-
-            {article.category.toUpperCase()}
-
-          </span>
+          {categories.some((item) => item.name === article.category) ? (
+            <Link
+              href={`/category/${categories.find((item) => item.name === article.category)!.slug}`}
+              className="eyebrow hover:underline"
+            >
+              {article.category.toUpperCase()}
+            </Link>
+          ) : (
+            <span className="eyebrow">
+              {article.category.toUpperCase()}
+            </span>
+          )}
 
           {/* ARTICLE HEADLINE */}
 
@@ -284,7 +270,7 @@ export default async function ArticlePage({
           <div className="flex flex-wrap items-center gap-[18px] text-sm text-slate-500 my-[24px]">
 
             <span>
-              By {author}
+              By {author === "Kloptic Editorial" ? <Link href="/editorial-policy" className="underline">{author}</Link> : author}
             </span>
 
             <span>
@@ -315,7 +301,7 @@ export default async function ArticlePage({
         {article.cover_image && (
 
           <img
-            src={article.cover_image}
+            src={publicAsset(article.cover_image) || undefined}
             alt={article.title}
             className="w-full h-[260px] md:h-[440px] object-cover rounded-lg mb-[35px]"
           />
@@ -324,8 +310,8 @@ export default async function ArticlePage({
 
         {/* TOP ADVERTISEMENT */}
 
-        <AdSpace
-          label="728 × 90 Banner Advertisement"
+        <Advertisement
+          placement="article-top"
           className="mb-[40px]"
         />
 
@@ -340,8 +326,8 @@ export default async function ArticlePage({
 
         {/* BOTTOM ADVERTISEMENT */}
 
-        <AdSpace
-          label="Article Advertisement"
+        <Advertisement
+          placement="article-bottom"
           className="my-[45px]"
         />
 
@@ -370,6 +356,7 @@ export default async function ArticlePage({
                 {author}
 
               </h3>
+              <Link href="/editorial-policy" className="text-sm underline">Our editorial standards</Link>
 
             </div>
 
@@ -424,7 +411,7 @@ export default async function ArticlePage({
                   {item.cover_image ? (
 
                     <img
-                      src={item.cover_image}
+                      src={publicAsset(item.cover_image) || undefined}
                       alt={item.title}
                       loading="lazy"
                     />
@@ -552,6 +539,7 @@ export default async function ArticlePage({
 
             <Link href="/contact">Contact</Link>
 
+            <Link href="/editorial-policy">Editorial policy</Link>
             <Link href="/privacy">
 
               Privacy policy
