@@ -12,4 +12,16 @@ node_modules/
 .dev.vars
 .dev - Copy.vars
 .open-next/
-.open-next - Copy/
+.open-next - Copy/# Kloptic: append these lines to the existing .gitignore
+node_modules/
+.next/
+.next - Copy/
+.open-next*/
+.netlify/
+.wrangler*/
+.env*
+!.env.example
+.dev*.vars
+*.tsbuildinfo
+*.bak
+* - Copy*

@@ -761,7 +761,7 @@ export default function SettingsForm({
                 </h2>
 
                 <p className="text-[11px] text-slate-500 mt-[5px]">
-                  Connect your publication's social profiles.
+                  Connect your publication’s social profiles.
                 </p>
 
               </div>
@@ -1079,7 +1079,7 @@ export default function SettingsForm({
               <p className="text-[12px] text-yellow-400 leading-relaxed">
                 Advertising requires an approved AdSense account
                 and a completed website integration.
-                Saving these settings alone will not display ads.
+                Saving these settings alone will not display ads. The publisher ID must also match the site verification ID in lib/adsense-account.ts. Keep live advertising disabled until approval and applicable consent requirements are satisfied.
               </p>
 
             </div>

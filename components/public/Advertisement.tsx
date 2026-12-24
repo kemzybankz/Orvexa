@@ -1,3 +1,4 @@
+import { ADSENSE_PUBLISHER_ID } from "../../lib/adsense-account";
 import AdSenseUnit from "./AdSenseUnit";
 
 import {
@@ -34,7 +35,7 @@ export default async function Advertisement({
 
   const slotId = getAdSlot(placement);
 
-  if (!publisherId || !slotId) {
+  if (publisherId !== ADSENSE_PUBLISHER_ID || !slotId) {
     return null;
   }
 

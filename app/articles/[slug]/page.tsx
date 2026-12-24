@@ -1,3 +1,4 @@
+import ArticleResource from "../../../components/public/ArticleResource";
 import { publicAsset } from "../../../lib/public-assets";
 import Advertisement from "../../../components/public/Advertisement";
 import ArticleBreadcrumb from "../../../components/public/ArticleBreadcrumb";
@@ -270,7 +271,7 @@ export default async function ArticlePage({
           <div className="flex flex-wrap items-center gap-[18px] text-sm text-slate-500 my-[24px]">
 
             <span>
-              By {author === "Kloptic Editorial" ? <Link href="/editorial-policy" className="underline">{author}</Link> : author}
+              By {author === "Kloptic Editorial" ? <Link href="/about" className="underline">{author}</Link> : author}
             </span>
 
             <span>
@@ -324,6 +325,8 @@ export default async function ArticlePage({
           }}
         />
 
+        <ArticleResource slug={article.slug} />
+
         {/* BOTTOM ADVERTISEMENT */}
 
         <Advertisement
@@ -356,7 +359,11 @@ export default async function ArticlePage({
                 {author}
 
               </h3>
-              <Link href="/editorial-policy" className="text-sm underline">Our editorial standards</Link>
+              <div className="flex flex-wrap gap-x-4 gap-y-1">
+                <Link href="/about" className="text-sm underline">About the publisher</Link>
+                <Link href="/editorial-policy" className="text-sm underline">Our editorial standards</Link>
+                <Link href="/contact" className="text-sm underline">Suggest a correction</Link>
+              </div>
 
             </div>
 

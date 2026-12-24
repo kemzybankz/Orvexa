@@ -1,0 +1,8 @@
+Step,Question,Command or check,Expected value,Actual value,Result,Next action
+1,Which hostname is affected?,Record the exact hostname,,,,
+2,Does the hostname resolve?,Resolve-DnsName example.org,,,,
+3,What nameservers are authoritative?,Resolve-DnsName example.org -Type NS,,,,
+4,What does a public resolver return?,Resolve-DnsName example.org -Server 1.1.1.1,,,,
+5,Does the expected record match the hosting dashboard?,Compare record type and target,,,,
+6,Is HTTPS working?,Open the intended public URL in a browser,,,,
+7,Did a change resolve the issue?,Repeat the original check,,,,

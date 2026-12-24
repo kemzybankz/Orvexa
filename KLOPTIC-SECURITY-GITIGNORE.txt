@@ -1,0 +1,13 @@
+# Kloptic: append these lines to the existing .gitignore
+node_modules/
+.next/
+.next - Copy/
+.open-next*/
+.netlify/
+.wrangler*/
+.env*
+!.env.example
+.dev*.vars
+*.tsbuildinfo
+*.bak
+* - Copy*

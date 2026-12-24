@@ -1,0 +1,5 @@
+Experiment,File path,Algorithm,Reference digest,Observed digest,Match or mismatch,Interpretation
+Original baseline,sample.txt,SHA256,,,,
+Unchanged copy,sample-copy.txt,SHA256,,,,
+Edited copy,sample-edited.txt,SHA256,,,,
+Encoding or line-ending change,sample-encoding.txt,SHA256,,,,

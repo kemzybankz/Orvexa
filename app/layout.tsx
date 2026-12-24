@@ -1,3 +1,4 @@
+import { ADSENSE_PUBLISHER_ID } from "../lib/adsense-account";
 import { getSiteUrl, getRobots } from "../lib/seo";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
@@ -49,7 +50,7 @@ export async function generateMetadata(): Promise<Metadata> {
     publisher: siteName,
 
     other: {
-      "google-adsense-account": "ca-pub-5538597986839023",
+      "google-adsense-account": ADSENSE_PUBLISHER_ID,
     },
 
     icons: {

@@ -57,7 +57,7 @@ export default function ArticleStructuredData({
           ? "Organization"
           : "Person",
       name: author,
-      ...(author === "Kloptic Editorial" ? { url: absoluteUrl("/editorial-policy") } : {}),
+      ...(author === "Kloptic Editorial" ? { url: absoluteUrl("/about") } : {}),
     },
     publisher: {
       "@type": "Organization",

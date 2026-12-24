@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import {
   Lightbulb,
@@ -74,6 +75,24 @@ export default function AboutPage() {
           with confidence.
         </p>
 
+      </InformationSection>
+
+      <InformationSection title="Founder and publisher">
+        <p>
+          Kloptic was founded by Ekemini Ibanga, a Nigerian developer with a
+          background in geology and data analysis. The publication brings together
+          interests in technology, digital skills and practical problem solving.
+        </p>
+        <p>
+          Kloptic Editorial is the publication’s collective byline, not the name
+          of a specialist or a claim that every article was individually written
+          by the founder. Learn how we approach sources, review and corrections
+          in our <Link href="/editorial-policy">editorial policy</Link>.
+        </p>
+        <p>
+          To suggest a topic, question a source or request a correction,
+          please visit our <Link href="/contact">contact page</Link>.
+        </p>
       </InformationSection>
 
       <InformationSection title="Our mission">
