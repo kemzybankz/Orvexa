@@ -1,3 +1,4 @@
+import { HomeTools } from "../components/tools/ToolCards";
 import { publicAsset } from "../lib/public-assets";
 import { absoluteUrl, getRobots } from "../lib/seo";
 import Advertisement from "../components/public/Advertisement";
@@ -410,6 +411,8 @@ export default async function Home({
         )}
 
       </div>
+
+      {!category && currentPage === 1 && <HomeTools />}
 
       {/* FEATURED ARTICLES */}
 
@@ -860,6 +863,7 @@ export default async function Home({
               Explore
             </strong>
 
+            <Link href="/tools">Free tools</Link>
             <a href="#featured">
 
               Featured stories

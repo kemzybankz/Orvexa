@@ -125,10 +125,13 @@ export default function PrivacyPage() {
 
       </InformationSection>
 
+      <InformationSection title="Browser-based tools">
+        <p>Kloptic’s free tools perform calculations, file processing and sample-text checks in your browser. The tools do not send their input values or generated files to our server and do not store them in an account. Avoid using real passwords or confidential samples. Normal requests for website pages may still be processed by our hosting provider, and the ordinary analytics preferences described below remain relevant to website visits.</p>
+      </InformationSection>
       <InformationSection title="Optional website analytics">
         <p>When enabled, Google Analytics 4 helps us understand visits, article popularity, approximate location, device type and engagement. We load this service only after you accept optional analytics. Google may process browser identifiers, cookies and technical information. We do not intentionally send newsletter tokens, account details or search query parameters to Google Analytics.</p>
         <p>You can decline analytics without losing access to articles. Use the Analytics preferences button on public pages to change your choice or withdraw consent. Withdrawal stops future analytics collection in this browser and removes accessible Google Analytics cookies; it does not automatically delete information previously collected.</p>
-        <p>Learn more in <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's privacy policy</a> and <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">how Google uses information from partner sites</a>.</p>
+        <p>Learn more in <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google’s privacy policy</a> and <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">how Google uses information from partner sites</a>.</p>
         <p>Our existing article-view counts are separate from optional Google Analytics.</p>
       </InformationSection>
 
@@ -281,7 +284,7 @@ export default function PrivacyPage() {
           Kloptic is intended for a general audience
           and is not specifically directed at children.
           We do not intend to knowingly collect
-          children's personal information without
+          children’s personal information without
           appropriate authorisation where required.
         </p>
 

@@ -1,5 +1,6 @@
 export const dynamic = "force-dynamic";
 
+import { tools } from "../lib/tool-catalog";
 import { getCategories } from "../lib/categories";
 import type { MetadataRoute } from "next";
 import { createClient } from "@supabase/supabase-js";
@@ -32,6 +33,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: absoluteUrl("/contact") },
     { url: absoluteUrl("/privacy") },
     { url: absoluteUrl("/terms") },
+    { url: absoluteUrl("/tools") },
+    ...tools.map(tool => ({ url: absoluteUrl("/tools/" + tool.slug) })),
   ];
 
   const publishedCategories = new Set<string>();

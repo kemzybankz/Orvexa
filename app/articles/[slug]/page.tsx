@@ -1,3 +1,5 @@
+import { tools } from "../../../lib/tool-catalog";
+import { ToolCard } from "../../../components/tools/ToolCards";
 import ArticleResource from "../../../components/public/ArticleResource";
 import { publicAsset } from "../../../lib/public-assets";
 import Advertisement from "../../../components/public/Advertisement";
@@ -326,6 +328,11 @@ export default async function ArticlePage({
         />
 
         <ArticleResource slug={article.slug} />
+        {tools.filter(tool => "article" in tool && tool.article === article.slug).map(tool => (
+          <section key={tool.slug} className="my-8" aria-label="Related practical tool">
+            <ToolCard tool={tool} />
+          </section>
+        ))}
 
         {/* BOTTOM ADVERTISEMENT */}
 

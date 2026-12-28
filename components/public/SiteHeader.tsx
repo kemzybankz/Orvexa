@@ -27,8 +27,8 @@ const navigation = [
     href: "/",
   },
   {
-    label: "Featured",
-    href: "/#featured",
+    label: "Free tools",
+    href: "/tools",
   },
   {
     label: "Latest articles",
