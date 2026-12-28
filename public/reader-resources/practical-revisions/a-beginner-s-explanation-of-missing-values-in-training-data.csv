@@ -1,0 +1,6 @@
+﻿Order,Delivery days,Status
+A,2,Delivered
+B,4,Delivered
+C,,Open
+D,3,Delivered
+E,,Unknown

@@ -1,0 +1,4 @@
+﻿Invoice ID,Status,Total,Paid,Outstanding
+K-TEST-001,Paid,5670,5670,0
+K-TEST-002,Cancelled,0,0,0
+K-TEST-003,Issued,4000,0,4000

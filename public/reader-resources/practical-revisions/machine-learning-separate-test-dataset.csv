@@ -1,0 +1,4 @@
+﻿Split,Example count,Purpose,Leakage check
+Train,70,Fit model and preprocessing,
+Validation,15,Choose settings,
+Test,15,Final evaluation,
