@@ -1,0 +1,5 @@
+﻿Date,Description,Direction,Amount,Account
+2027-01-04,Cash sales,In,60000,Till
+2027-01-05,Invoice received,In,40000,Bank
+2027-01-06,Supplier,Out,35000,Bank
+2027-01-08,Transport,Out,8000,Till
